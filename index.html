@@ -1,0 +1,2322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>European Most Known Recipes</title>
+    <style>
+           body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fa;
+            color: #343a40;
+            margin: 0;
+            padding: 20px;
+        }
+        h1 {
+            text-align: center;
+            color: #dc3545;
+            margin-bottom: 20px;
+            font-size: 3em;
+        }
+        #country-select {
+            display: block;
+            margin: 0 auto 20px;
+            padding: 10px;
+            font-size: 1.2em;
+            border-radius: 5px;
+            border: 2px solid #dc3545;
+            background-color: #fff;
+            color: #343a40;
+        }
+        #recipes-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            border-radius: 10px;
+            background-color: #fff;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        .country h2 {
+            color: #dc3545;
+            border-bottom: 2px solid #dc3545;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            font-size: 2.5em;
+        }
+        .recipe h3 {
+            color: #007bff;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-size: 2em;
+        }
+        .ingredients, .instructions {
+            margin-left: 20px;
+            margin-bottom: 20px;
+        }
+        .ingredients ul, .instructions ol {
+            margin-top: 10px;
+        }
+        .ingredients ul li, .instructions ol li {
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+<body>
+    <h1>European Most Known Recipes</h1>
+    <label for="country-select">Choose a country:</label>
+    <select id="country-select">
+        <option value="">--Please choose an option--</option>
+    </select>
+    <div id="recipes-container"></div>
+
+    <script>    
+    const recipesJson ={
+  "countries": [
+    {
+      "country": "Albania",
+      "main_course": {
+        "name": "Tavë Kosi",
+        "ingredients": ["lamb", "rice", "yogurt", "eggs", "butter", "flour", "salt", "pepper"],
+        "instructions": [
+          "Preheat oven to 350°F (175°C).",
+          "Season lamb with salt and pepper and brown in a large pan.",
+          "Add rice to the pan and stir to coat with the lamb drippings.",
+          "Transfer lamb and rice to a baking dish.",
+          "In a bowl, whisk together yogurt, eggs, melted butter, and flour. Pour over the lamb and rice.",
+          "Bake for 45-50 minutes, or until the top is golden brown.",
+          "Serve hot."
+        ]
+      },
+      "dessert": {
+        "name": "Baklava",
+        "ingredients": ["phyllo dough", "walnuts", "butter", "sugar", "water", "lemon juice", "honey"],
+        "instructions": [
+          "Preheat oven to 350°F (175°C).",
+          "Layer phyllo dough in a baking dish, brushing each layer with melted butter. Sprinkle chopped walnuts between layers.",
+          "Bake until golden brown.",
+          "In a saucepan, combine sugar, water, lemon juice, and honey. Bring to a boil, then simmer for 10 minutes.",
+          "Pour syrup over the baked baklava and let it cool before serving."
+        ]
+      },
+      "appetizer": {
+        "name": "Fërgesë",
+        "ingredients": ["bell peppers", "tomatoes", "cottage cheese", "feta cheese", "butter", "flour", "salt", "pepper"],
+        "instructions": [
+          "Preheat oven to 375°F (190°C).",
+          "Sauté chopped bell peppers in butter until soft.",
+          "Add chopped tomatoes and cook until most of the liquid evaporates.",
+          "Stir in cottage cheese, crumbled feta, and flour. Season with salt and pepper.",
+          "Transfer to a baking dish and bake for 20-25 minutes, or until bubbly and golden brown on top.",
+          "Serve hot."
+        ]
+      }
+    },
+    {
+      "country": "Germany",
+      "main_course": {
+        "name": "Sauerbraten",
+        "ingredients": ["beef roast", "vinegar", "water", "onions", "carrots", "celery", "bay leaves", "cloves", "peppercorns", "sugar", "ginger snaps"],
+        "instructions": [
+          "In a large pot, combine vinegar, water, chopped onions, chopped carrots, chopped celery, bay leaves, cloves, peppercorns, and sugar. Bring to a boil, then let cool.",
+          "Place the beef roast in the marinade and refrigerate for 3-5 days, turning occasionally.",
+          "Remove the beef from the marinade and pat dry. Strain the marinade and set aside.",
+          "Brown the beef on all sides in a large pot. Add the strained marinade and bring to a boil.",
+          "Reduce heat and simmer for 3-4 hours, until the meat is tender.",
+          "Remove the beef and keep warm. Strain the cooking liquid and return to the pot.",
+          "Add crushed ginger snaps and cook until the sauce thickens.",
+          "Slice the beef and serve with the sauce, accompanied by red cabbage and potato dumplings."
+        ]
+      },
+      "dessert": {
+        "name": "Black Forest Cake (Schwarzwälder Kirschtorte)",
+        "ingredients": ["chocolate cake", "cherry syrup", "kirsch", "whipped cream", "cherries", "chocolate shavings"],
+        "instructions": [
+          "Bake a chocolate cake and let it cool. Slice it horizontally into three layers.",
+          "Mix cherry syrup with kirsch and drizzle over each cake layer.",
+          "Spread whipped cream on the bottom layer and top with cherries. Repeat with the second layer.",
+          "Place the top layer on and cover the entire cake with whipped cream.",
+          "Decorate with chocolate shavings and cherries.",
+          "Chill before serving."
+        ]
+      },
+      "appetizer": {
+        "name": "Pretzels (Brezeln)",
+        "ingredients": ["flour", "water", "yeast", "sugar", "salt", "baking soda", "butter"],
+        "instructions": [
+          "In a bowl, dissolve yeast and sugar in warm water. Let sit until frothy.",
+          "Add flour and salt, and knead into a dough. Let it rise for 1 hour.",
+          "Preheat oven to 450°F (230°C).",
+          "Divide the dough into pieces and roll each into a rope. Shape into pretzels.",
+          "Boil water with baking soda and dip each pretzel into the boiling water for 30 seconds. Remove and place on a baking sheet.",
+          "Brush with melted butter and sprinkle with coarse salt.",
+          "Bake for 10-12 minutes, or until golden brown.",
+          "Serve warm with mustard or cheese sauce."
+        ]
+      }
+    },
+    {
+      "country": "Andorra",
+      "main_course": {
+        "name": "Escudella",
+        "ingredients": ["beef", "chicken", "pork", "potatoes", "cabbage", "carrots", "rice", "noodles", "beans", "salt", "pepper"],
+        "instructions": [
+          "In a large pot, combine beef, chicken, pork, and water. Bring to a boil and simmer for 1 hour.",
+          "Add peeled and chopped potatoes, cabbage, and carrots. Cook until vegetables are tender.",
+          "Add rice, noodles, and beans. Cook until all ingredients are tender.",
+          "Season with salt and pepper to taste.",
+          "Serve hot."
+        ]
+      },
+      "dessert": {
+        "name": "Coca Massegada",
+        "ingredients": ["flour", "sugar", "butter", "eggs", "lemon zest", "baking powder"],
+        "instructions": [
+          "Preheat oven to 350°F (175°C).",
+          "In a bowl, cream together butter and sugar until light and fluffy.",
+          "Add eggs one at a time, beating well after each addition.",
+          "Mix in lemon zest, flour, and baking powder until combined.",
+          "Spread batter into a greased baking pan and bake for 25-30 minutes, or until a toothpick inserted into the center comes out clean.",
+          "Let cool before serving."
+        ]
+      },
+      "appetizer": {
+        "name": "Trinxat",
+        "ingredients": ["cabbage", "potatoes", "bacon", "garlic", "olive oil", "salt", "pepper"],
+        "instructions": [
+          "Boil chopped cabbage and potatoes until tender. Drain and mash together.",
+          "In a pan, cook chopped bacon until crispy. Add minced garlic and cook until fragrant.",
+          "Mix the bacon and garlic into the cabbage and potato mixture. Season with salt and pepper.",
+          "Heat olive oil in a pan and press the mixture into the pan, forming a cake.",
+          "Cook until golden brown on both sides.",
+          "Serve hot."
+        ]
+      }
+    },
+    {
+      "country": "Armenia",
+      "main_course": {
+        "name": "Khorovats (Armenian Grilled Meat)",
+        "ingredients": ["lamb or pork", "onions", "bell peppers", "tomatoes", "salt", "pepper", "paprika"],
+        "instructions": [
+          "Cut the meat into chunks and season with salt, pepper, and paprika.",
+          "Skewer the meat with chunks of onions, bell peppers, and tomatoes.",
+          "Grill over hot coals until the meat is cooked through and slightly charred.",
+          "Serve hot with flatbread and a side of grilled vegetables."
+        ]
+      },
+      "dessert": {
+        "name": "Gata",
+        "ingredients": ["flour", "sugar", "butter", "milk", "yeast", "vanilla extract"],
+        "instructions": [
+          "In a bowl, combine warm milk and yeast. Let sit until frothy.",
+          "In another bowl, mix flour and sugar. Add yeast mixture, melted butter, and vanilla extract. Mix to form a dough.",
+          "Knead the dough until smooth and elastic. Let it rise for 1 hour.",
+          "Roll out the dough and spread with a mixture of melted butter, sugar, and flour.",
+          "Roll up the dough and slice into rounds.",
+          "Place the rounds on a baking sheet and bake at 350°F (175°C) for 20-25 minutes, or until golden brown.",
+          "Serve warm."
+        ]
+      },
+      "appetizer": {
+        "name": "Mutabal",
+        "ingredients": ["eggplants", "garlic", "tahini", "lemon juice", "olive oil", "salt"],
+        "instructions": [
+          "Roast the eggplants until the skin is charred and the flesh is soft. Let cool, then peel.",
+          "Mash the eggplant flesh with minced garlic, tahini, lemon juice, olive oil, and salt until smooth.",
+          "Serve as a dip with pita bread."
+        ]
+      }
+    },
+    {
+      "country": "Austria",
+      "main_course": {
+        "name": "Wiener Schnitzel",
+        "ingredients": ["veal cutlets", "flour", "eggs", "breadcrumbs", "lemon", "butter", "salt", "pepper"],
+        "instructions": [
+          "Pound veal cutlets to a thin, even thickness.",
+          "Season with salt and pepper.",
+          "Dredge cutlets in flour, then dip in beaten eggs, and coat with breadcrumbs.",
+          "In a large pan, melt butter over medium heat.",
+          "Fry cutlets until golden brown on both sides.",
+          "Drain on paper towels.",
+          "Serve hot with lemon wedges."
+        ]
+      },
+      "dessert": {
+        "name": "Sachertorte",
+        "ingredients": ["dark chocolate", "butter", "sugar", "eggs", "flour", "apricot jam", "whipping cream"],
+        "instructions": [
+          "Preheat oven to 350°F (175°C). Grease and flour a cake pan.",
+          "Melt dark chocolate and butter together.",
+          "In a bowl, beat egg yolks and sugar until pale. Add melted chocolate mixture and flour. Mix well.",
+          "In another bowl, beat egg whites until stiff peaks form. Gently fold into the chocolate mixture.",
+          "Pour batter into the prepared pan and bake for 45 minutes.",
+          "Let the cake cool. Spread apricot jam over the top.",
+          "Melt more dark chocolate and pour over the cake to glaze.",
+          "Serve with whipped cream."
+        ]
+      },
+      "appetizer": {
+        "name": "Apfelstrudel",
+        "ingredients": ["apples", "sugar", "cinnamon", "raisins", "lemon juice", "phyllo dough", "butter", "breadcrumbs"],
+        "instructions": [
+          "Preheat oven to 375°F (190°C).",
+          "Peel and slice apples. Toss with sugar, cinnamon, raisins, and lemon juice.",
+          "Lay out phyllo dough and brush each layer with melted butter. Sprinkle breadcrumbs between layers.",
+          "Place apple mixture along one edge of the phyllo dough. Roll up tightly, tucking in the sides.",
+          "Place strudel on a baking sheet and brush with more butter.",
+          "Bake for 35-40 minutes, or until golden brown.",
+          "Let cool before slicing. Serve with vanilla sauce or whipped cream."
+        ]
+      }
+    },
+    {
+      "country": "Azerbaijan",
+      "main_course": {
+        "name": "Plov (Azerbaijani Rice Pilaf)",
+        "ingredients": ["rice", "lamb", "onions", "carrots", "apricots", "raisins", "saffron", "butter", "salt", "pepper"],
+        "instructions": [
+          "Soak rice in cold water for 30 minutes, then drain.",
+          "In a large pot, cook chopped onions in butter until golden brown. Add lamb and cook until browned.",
+          "Add julienned carrots, apricots, and raisins. Cook for a few minutes.",
+          "Layer the rice over the meat and vegetables. Sprinkle with saffron, salt, and pepper.",
+          "Add water to just cover the rice. Bring to a boil, then reduce heat and simmer, covered, until the rice is tender and the water is absorbed.",
+          "Serve hot."
+        ]
+      },
+      "dessert": {
+        "name": "Shekerbura",
+        "ingredients": ["flour", "butter", "sugar", "ground almonds", "cardamom", "milk", "yeast"],
+        "instructions": [
+          "In a bowl, combine warm milk and yeast. Let sit until frothy.",
+          "In another bowl, mix flour and sugar. Add yeast mixture and melted butter. Mix to form a dough.",
+          "Knead the dough until smooth and elastic. Let it rise for 1 hour.",
+          "Roll out the dough and cut into circles.",
+          "For the filling, mix ground almonds, sugar, and cardamom.",
+          "Place a spoonful of filling on each dough circle. Fold and seal the edges to form a crescent.",
+          "Bake at 350°F (175°C) for 20-25 minutes, or until golden brown.",
+          "Serve warm."
+        ]
+      },
+      "appetizer": {
+        "name": "Kükü",
+        "ingredients": ["eggs", "spinach", "dill", "cilantro", "salt", "pepper", "oil"],
+        "instructions": [
+          "Chop spinach, dill, and cilantro finely.",
+          "In a bowl, beat eggs and mix in the chopped greens. Season with salt and pepper.",
+          "Heat oil in a pan over medium heat. Pour in the egg mixture and cook until set, flipping halfway through.",
+          "Serve warm or cold."
+        ]
+      }
+    },
+    {
+        "country": "Belgium",
+        "main_course": {
+          "name": "Moules-Frites",
+          "ingredients": ["mussels", "white wine", "onion", "celery", "garlic", "butter", "parsley", "potatoes", "oil", "salt"],
+          "instructions": [
+            "Clean mussels thoroughly, discarding any that are open and do not close when tapped.",
+            "In a large pot, melt butter over medium heat. Add chopped onions, celery, and minced garlic. Sauté until soft.",
+            "Add white wine and bring to a boil. Add mussels and cover the pot. Cook until mussels open, about 5-7 minutes.",
+            "Remove from heat and discard any mussels that did not open. Sprinkle with chopped parsley.",
+            "Peel and cut potatoes into fries. Soak in cold water for 30 minutes, then drain and pat dry.",
+            "Heat oil in a deep fryer to 350°F (175°C). Fry potatoes in batches until golden and crispy. Drain on paper towels and season with salt.",
+            "Serve mussels with fries."
+          ]
+        },
+        "dessert": {
+          "name": "Belgian Waffles",
+          "ingredients": ["flour", "sugar", "baking powder", "salt", "milk", "eggs", "butter", "vanilla extract"],
+          "instructions": [
+            "Preheat a waffle iron according to manufacturer's instructions.",
+            "In a bowl, whisk together flour, sugar, baking powder, and salt.",
+            "In another bowl, whisk together milk, eggs, melted butter, and vanilla extract.",
+            "Pour the wet ingredients into the dry ingredients and stir until just combined.",
+            "Pour batter into the preheated waffle iron and cook until golden brown and crisp.",
+            "Serve with powdered sugar, whipped cream, and fresh berries."
+          ]
+        },
+        "appetizer": {
+          "name": "Shrimp Croquettes",
+          "ingredients": ["shrimp", "butter", "flour", "milk", "egg yolk", "lemon juice", "parsley", "breadcrumbs", "eggs", "oil"],
+          "instructions": [
+            "Cook shrimp in boiling water until pink. Drain, chop finely, and set aside.",
+            "In a pan, melt butter over medium heat. Add flour and cook, stirring constantly, to form a roux. Gradually add milk, continuing to stir until thickened.",
+            "Remove from heat and stir in chopped shrimp, egg yolk, lemon juice, and chopped parsley. Season with salt and pepper. Let cool.",
+            "Form the mixture into small logs. Roll in breadcrumbs, dip in beaten eggs, and coat with breadcrumbs again.",
+            "Heat oil in a deep fryer to 350°F (175°C). Fry croquettes until golden brown.",
+            "Drain on paper towels and serve hot with lemon wedges."
+          ]
+        }
+      },
+      {
+        "country": "Belarus",
+        "main_course": {
+          "name": "Draniki",
+          "ingredients": ["potatoes", "onion", "egg", "flour", "salt", "pepper", "oil"],
+          "instructions": [
+            "Peel and grate potatoes and onion. Squeeze out excess moisture.",
+            "In a bowl, mix grated potatoes, onion, egg, flour, salt, and pepper.",
+            "Heat oil in a pan over medium heat. Drop spoonfuls of the potato mixture into the pan and flatten with a spatula.",
+            "Cook until golden brown on both sides.",
+            "Drain on paper towels and serve hot with sour cream."
+          ]
+        },
+        "dessert": {
+          "name": "Syrniki",
+          "ingredients": ["cottage cheese", "egg", "flour", "sugar", "vanilla extract", "oil"],
+          "instructions": [
+            "In a bowl, mix cottage cheese, egg, flour, sugar, and vanilla extract until well combined.",
+            "Form the mixture into small patties.",
+            "Heat oil in a pan over medium heat. Fry the patties until golden brown on both sides.",
+            "Drain on paper towels and serve warm with honey or jam."
+          ]
+        },
+        "appetizer": {
+          "name": "Holodnik",
+          "ingredients": ["beets", "cucumber", "radishes", "green onions", "dill", "kefir", "sour cream", "salt", "pepper"],
+          "instructions": [
+            "Boil beets until tender. Peel and grate them.",
+            "Chop cucumber, radishes, green onions, and dill.",
+            "In a bowl, combine grated beets, chopped vegetables, kefir, and sour cream. Mix well.",
+            "Season with salt and pepper to taste.",
+            "Chill in the refrigerator for at least 1 hour.",
+            "Serve cold."
+          ]
+        }
+      },
+      {
+        "country": "Bosnia and Herzegovina",
+        "main_course": {
+          "name": "Ćevapi",
+          "ingredients": ["ground beef", "ground lamb", "onion", "garlic", "salt", "pepper", "paprika"],
+          "instructions": [
+            "In a bowl, mix ground beef, ground lamb, finely chopped onion, minced garlic, salt, pepper, and paprika.",
+            "Form the mixture into small sausages.",
+            "Grill or fry the sausages until cooked through.",
+            "Serve hot with flatbread, onions, and ajvar."
+          ]
+        },
+        "dessert": {
+          "name": "Tufahija",
+          "ingredients": ["apples", "walnuts", "sugar", "water", "cinnamon", "whipped cream"],
+          "instructions": [
+            "Peel and core the apples.",
+            "In a saucepan, combine water and sugar. Bring to a boil.",
+            "Add apples and cook until tender.",
+            "Remove apples and fill the centers with chopped walnuts mixed with sugar and cinnamon.",
+            "Return apples to the syrup and cook for another 10 minutes.",
+            "Serve chilled, topped with whipped cream."
+          ]
+        },
+        "appetizer": {
+          "name": "Begova Čorba",
+          "ingredients": ["chicken", "carrots", "celery", "onion", "okra", "rice", "salt", "pepper"],
+          "instructions": [
+            "In a pot, cook chicken with chopped carrots, celery, and onion until the meat is tender.",
+            "Remove the chicken and shred the meat.",
+            "Add rice and chopped okra to the pot and cook until the rice is done.",
+            "Return the chicken to the pot and season with salt and pepper.",
+            "Serve hot."
+          ]
+        }
+      },
+      {
+        "country": "Bulgaria",
+        "main_course": {
+          "name": "Kavarma",
+          "ingredients": ["pork", "onions", "bell peppers", "tomatoes", "mushrooms", "white wine", "paprika", "salt", "pepper", "bay leaves"],
+          "instructions": [
+            "Cut pork into bite-sized pieces and season with salt, pepper, and paprika.",
+            "In a large pot, cook pork over medium heat until browned.",
+            "Add chopped onions and bell peppers. Cook until softened.",
+            "Add sliced mushrooms and cook for a few more minutes.",
+            "Stir in chopped tomatoes, white wine, and bay leaves.",
+            "Cover and simmer for 1 hour, or until the meat is tender and the sauce has thickened.",
+            "Serve hot with rice or bread."
+          ]
+        },
+        "dessert": {
+          "name": "Banitsa",
+          "ingredients": ["phyllo dough", "eggs", "yogurt", "feta cheese", "butter"],
+          "instructions": [
+            "Preheat oven to 375°F (190°C).",
+            "In a bowl, mix crumbled feta cheese, beaten eggs, and yogurt.",
+            "Layer sheets of phyllo dough in a greased baking dish, brushing each layer with melted butter.",
+            "Spread the cheese mixture over the phyllo layers.",
+            "Repeat layering and spreading until all the ingredients are used, ending with a layer of phyllo dough.",
+            "Bake for 30-35 minutes, or until golden brown.",
+            "Let cool slightly before slicing and serving."
+          ]
+        },
+        "appetizer": {
+          "name": "Tarator",
+          "ingredients": ["cucumber", "yogurt", "garlic", "dill", "walnuts", "water", "olive oil", "salt"],
+          "instructions": [
+            "Peel and grate the cucumber.",
+            "In a bowl, mix yogurt, minced garlic, chopped dill, and chopped walnuts.",
+            "Add grated cucumber and mix well.",
+            "Thin the mixture with water to desired consistency.",
+            "Season with salt and drizzle with olive oil.",
+            "Chill before serving."
+          ]
+        }
+      },
+      {
+        "country": "Croatia",
+        "main_course": {
+          "name": "Peka",
+          "ingredients": ["lamb", "potatoes", "carrots", "onions", "garlic", "olive oil", "rosemary", "salt", "pepper"],
+          "instructions": [
+            "Preheat oven to 350°F (175°C).",
+            "Season lamb with salt, pepper, and rosemary.",
+            "In a baking dish, arrange sliced potatoes, carrots, onions, and garlic. Drizzle with olive oil and season with salt and pepper.",
+            "Place the lamb on top of the vegetables.",
+            "Cover the dish tightly with foil and bake for 2-3 hours, or until the meat is tender.",
+            "Serve hot."
+          ]
+        },
+        "dessert": {
+          "name": "Kremšnita",
+          "ingredients": ["milk", "sugar", "eggs", "vanilla", "flour", "butter", "whipped cream", "phyllo dough"],
+          "instructions": [
+            "In a saucepan, heat milk and vanilla until just simmering.",
+            "In a bowl, whisk together eggs, sugar, and flour.",
+            "Gradually add the hot milk to the egg mixture, whisking constantly.",
+            "Return the mixture to the saucepan and cook over low heat until thickened.",
+            "Remove from heat and stir in butter.",
+            "Let the custard cool completely.",
+            "Layer phyllo dough in a baking dish, brushing each layer with melted butter. Bake until golden brown and let cool.",
+            "Spread the custard over the phyllo layers and top with whipped cream.",
+            "Chill before serving."
+          ]
+        },
+        "appetizer": {
+          "name": "Soparnik",
+          "ingredients": ["chard", "onion", "garlic", "olive oil", "salt", "pepper", "flour", "water"],
+          "instructions": [
+            "Preheat oven to 400°F (200°C).",
+            "In a bowl, mix flour and water to form a dough. Let it rest for 30 minutes.",
+            "Roll out the dough into two thin circles.",
+            "In a pan, sauté chopped chard, onion, and garlic in olive oil until soft. Season with salt and pepper.",
+            "Spread the chard mixture over one dough circle and cover with the other circle. Seal the edges.",
+            "Bake for 20-25 minutes, or until golden brown.",
+            "Serve hot or cold."
+          ]
+        }
+      },
+      {
+        "country": "Denmark",
+        "main_course": {
+          "name": "Frikadeller (Danish Meatballs)",
+          "ingredients": ["ground pork", "onion", "egg", "milk", "breadcrumbs", "salt", "pepper", "butter"],
+          "instructions": [
+            "In a bowl, mix ground pork, finely chopped onion, egg, milk, breadcrumbs, salt, and pepper until well combined.",
+            "Shape the mixture into small meatballs.",
+            "In a large pan, melt butter over medium heat.",
+            "Add meatballs and cook until browned on all sides and cooked through.",
+            "Serve hot with boiled potatoes and gravy."
+          ]
+        },
+        "dessert": {
+          "name": "Risalamande",
+          "ingredients": ["rice", "milk", "sugar", "vanilla", "almonds", "whipping cream", "cherry sauce"],
+          "instructions": [
+            "Cook rice in milk with sugar and vanilla until soft and creamy. Let cool.",
+            "Fold in chopped almonds and whipped cream.",
+            "Serve chilled with warm cherry sauce."
+          ]
+        },
+        "appetizer": {
+          "name": "Smørrebrød",
+          "ingredients": ["rye bread", "butter", "herring", "roast beef", "egg", "shrimp", "dill", "lemon"],
+          "instructions": [
+            "Spread butter on slices of rye bread.",
+            "Top with various toppings such as herring, roast beef, sliced egg, shrimp, dill, and lemon.",
+            "Serve open-faced and chilled."
+          ]
+        }
+      },
+      {
+        "country": "Spain",
+        "main_course": {
+          "name": "Paella",
+          "ingredients": ["rice", "chicken", "shrimp", "chorizo", "mussels", "onion", "garlic", "bell peppers", "tomatoes", "peas", "saffron", "chicken broth", "olive oil", "salt", "pepper"],
+          "instructions": [
+            "In a large paella pan, heat olive oil over medium heat. Add chopped onion, minced garlic, and diced bell peppers. Cook until soft.",
+            "Add chicken pieces and chorizo slices. Cook until browned.",
+            "Stir in chopped tomatoes, rice, and saffron. Cook for a few minutes, allowing the rice to absorb the flavors.",
+            "Add chicken broth and bring to a boil. Reduce heat and simmer for 15 minutes, stirring occasionally.",
+            "Add shrimp, mussels, and peas. Cook until the seafood is cooked through and the mussels have opened.",
+            "Season with salt and pepper to taste.",
+            "Serve hot."
+          ]
+        },
+        "dessert": {
+          "name": "Churros",
+          "ingredients": ["water", "butter", "flour", "eggs", "sugar", "cinnamon", "oil"],
+          "instructions": [
+            "In a saucepan, bring water and butter to a boil. Add flour all at once and stir until the mixture forms a ball. Remove from heat.",
+            "Beat in eggs, one at a time, until smooth.",
+            "Heat oil in a deep fryer to 350°F (175°C).",
+            "Pipe the dough into the hot oil, forming long strips. Fry until golden brown.",
+            "Drain on paper towels and roll in a mixture of sugar and cinnamon.",
+            "Serve warm with chocolate sauce."
+          ]
+        },
+        "appetizer": {
+          "name": "Gazpacho",
+          "ingredients": ["tomatoes", "cucumber", "bell pepper", "onion", "garlic", "olive oil", "vinegar", "salt", "pepper"],
+          "instructions": [
+            "In a blender, combine chopped tomatoes, cucumber, bell pepper, onion, and garlic. Blend until smooth.",
+            "Add olive oil, vinegar, salt, and pepper. Blend again until well combined.",
+            "Chill in the refrigerator for at least 2 hours.",
+            "Serve cold, garnished with diced vegetables and croutons."
+          ]
+        }
+      },
+      {
+        "country": "Estonia",
+        "main_course": {
+          "name": "Mulgikapsad",
+          "ingredients": ["sauerkraut", "pork", "barley", "onions", "carrots", "salt", "pepper"],
+          "instructions": [
+            "In a large pot, cook pork with chopped onions and carrots until the meat is tender.",
+            "Add sauerkraut and barley to the pot.",
+            "Cover with water and bring to a boil. Reduce heat and simmer for 1-2 hours, or until the barley is cooked.",
+            "Season with salt and pepper to taste.",
+            "Serve hot."
+          ]
+        },
+        "dessert": {
+          "name": "Kama",
+          "ingredients": ["kama flour", "kefir", "sugar", "berries"],
+          "instructions": [
+            "In a bowl, mix kama flour and kefir until smooth.",
+            "Add sugar to taste.",
+            "Serve chilled, topped with fresh berries."
+          ]
+        },
+        "appetizer": {
+          "name": "Kiluvõileib",
+          "ingredients": ["rye bread", "butter", "smoked sprats", "boiled egg", "green onions", "dill"],
+          "instructions": [
+            "Spread butter on slices of rye bread.",
+            "Top with smoked sprats, slices of boiled egg, chopped green onions, and fresh dill.",
+            "Serve immediately."
+          ]
+        }
+      },
+      {
+  "country": "Finland",
+  "main_course": {
+    "name": "Karjalanpaisti (Karelian Stew)",
+    "ingredients": ["beef", "pork", "carrots", "onions", "bay leaves", "black peppercorns", "salt", "water"],
+    "instructions": [
+      "Preheat oven to 350°F (175°C).",
+      "Cut beef and pork into large chunks. Peel and chop carrots and onions.",
+      "In a large ovenproof pot, layer the meat, carrots, and onions.",
+      "Add bay leaves, black peppercorns, and salt.",
+      "Pour enough water to cover the ingredients.",
+      "Cover the pot and cook in the oven for 3-4 hours, or until the meat is tender.",
+      "Serve hot with boiled potatoes."
+    ]
+  },
+  "dessert": {
+    "name": "Runeberg Torte (Runebergintorttu)",
+    "ingredients": ["flour", "sugar", "butter", "eggs", "almonds", "breadcrumbs", "baking powder", "milk", "raspberry jam", "powdered sugar", "water", "almond extract"],
+    "instructions": [
+      "Preheat oven to 375°F (190°C).",
+      "In a bowl, cream together butter and sugar until light and fluffy.",
+      "Add eggs one at a time, beating well after each addition.",
+      "In another bowl, mix flour, ground almonds, breadcrumbs, and baking powder.",
+      "Add dry ingredients to the butter mixture alternately with milk, beginning and ending with dry ingredients.",
+      "Divide the batter into greased muffin tins.",
+      "Bake for 15-20 minutes, or until a toothpick inserted into the center comes out clean.",
+      "Let the cakes cool completely.",
+      "Mix powdered sugar with water and a few drops of almond extract to make icing.",
+      "Top each cake with a dollop of raspberry jam and a ring of icing around it."
+    ]
+  },
+  "appetizer": {
+    "name": "Karelian Pasties (Karjalanpiirakat)",
+    "ingredients": ["rye flour", "water", "salt", "rice", "milk", "butter", "eggs"],
+    "instructions": [
+      "In a bowl, mix rye flour, water, and salt to form a dough. Let it rest for 30 minutes.",
+      "Cook rice in milk until thick and creamy. Let cool slightly.",
+      "Roll the dough into thin circles. Place a spoonful of rice filling in the center of each circle.",
+      "Fold the edges of the dough over the filling and pinch to seal.",
+      "Bake at 450°F (230°C) for 15-20 minutes, or until the pasties are golden brown.",
+      "Brush with melted butter and serve warm."
+    ]
+  }
+},
+{
+    "country": "France",
+    "main_course": {
+      "name": "Coq au Vin",
+      "ingredients": ["chicken", "bacon", "mushrooms", "onions", "garlic", "red wine", "chicken broth", "thyme", "bay leaf", "butter", "flour"],
+      "instructions": [
+        "In a large pot, cook bacon until crispy. Remove and set aside.",
+        "In the same pot, brown chicken pieces on all sides. Remove and set aside.",
+        "Add sliced mushrooms, chopped onions, and minced garlic to the pot. Sauté until tender.",
+        "Sprinkle flour over the vegetables and stir well.",
+        "Gradually add red wine and chicken broth, stirring constantly.",
+        "Return chicken and bacon to the pot. Add thyme and bay leaf.",
+        "Cover and simmer for 1 hour, or until chicken is tender.",
+        "Serve hot, garnished with fresh parsley."
+      ]
+    },
+    "dessert": {
+      "name": "Crème Brûlée",
+      "ingredients": ["heavy cream", "vanilla bean", "egg yolks", "sugar"],
+      "instructions": [
+        "Preheat oven to 325°F (160°C).",
+        "In a saucepan, heat heavy cream and a split vanilla bean until just simmering. Remove from heat and let steep for 10 minutes.",
+        "In a bowl, whisk together egg yolks and sugar until pale.",
+        "Gradually add the cream mixture to the egg yolks, whisking constantly.",
+        "Strain the mixture into ramekins.",
+        "Place ramekins in a baking dish and add hot water to the dish to come halfway up the sides of the ramekins.",
+        "Bake for 40-45 minutes, or until set. Remove from water bath and let cool.",
+        "Refrigerate for at least 2 hours. Before serving, sprinkle sugar on top and caramelize with a torch."
+      ]
+    },
+    "appetizer": {
+      "name": "French Onion Soup",
+      "ingredients": ["onions", "butter", "beef broth", "white wine", "bay leaf", "thyme", "baguette", "Gruyère cheese"],
+      "instructions": [
+        "In a large pot, melt butter over medium heat.",
+        "Add thinly sliced onions and cook until caramelized, stirring frequently.",
+        "Add white wine to deglaze the pot. Cook until wine is reduced by half.",
+        "Add beef broth, bay leaf, and thyme. Simmer for 30 minutes.",
+        "Season with salt and pepper to taste.",
+        "Ladle soup into ovenproof bowls. Top with a slice of baguette and grated Gruyère cheese.",
+        "Place bowls under the broiler until cheese is melted and bubbly.",
+        "Serve hot."
+      ]
+    }
+  },
+      {
+        "country": "Italy",
+        "main_course": {
+          "name": "Spaghetti Bolognese",
+          "ingredients": ["spaghetti", "ground beef", "onion", "garlic", "carrot", "celery", "tomatoes", "tomato paste", "red wine", "milk", "olive oil", "salt", "pepper", "Parmesan cheese"],
+          "instructions": [
+            "Cook spaghetti according to package instructions until al dente. Drain and set aside.",
+            "In a large pan, heat olive oil over medium heat. Add finely chopped onions, minced garlic, diced carrots, and chopped celery. Sauté until vegetables are soft.",
+            "Add ground beef and cook until browned. Drain excess fat.",
+            "Stir in chopped tomatoes, tomato paste, and red wine. Simmer for 20 minutes.",
+            "Add milk and season with salt and pepper. Simmer for another 10 minutes.",
+            "Serve sauce over spaghetti and top with grated Parmesan cheese."
+          ]
+        },
+        "dessert": {
+          "name": "Tiramisu",
+          "ingredients": ["ladyfingers", "coffee", "mascarpone cheese", "eggs", "sugar", "cocoa powder"],
+          "instructions": [
+            "Brew a strong coffee and let it cool.",
+            "Separate the egg yolks from the whites. Beat the yolks with sugar until thick and pale.",
+            "Add mascarpone cheese to the yolk mixture and mix until smooth.",
+            "Whisk egg whites until stiff peaks form, then gently fold into the mascarpone mixture.",
+            "Dip ladyfingers into the coffee and layer them in a dish. Spread half of the mascarpone mixture over the ladyfingers.",
+            "Repeat with another layer of soaked ladyfingers and the remaining mascarpone mixture.",
+            "Refrigerate for at least 4 hours. Dust with cocoa powder before serving."
+          ]
+        },
+        "appetizer": {
+          "name": "Bruschetta",
+          "ingredients": ["baguette", "tomatoes", "garlic", "basil", "olive oil", "balsamic vinegar", "salt", "pepper"],
+          "instructions": [
+            "Preheat the oven to 400°F (200°C). Slice the baguette and arrange the slices on a baking sheet.",
+            "Toast the bread slices in the oven until golden brown.",
+            "In a bowl, combine diced tomatoes, minced garlic, chopped basil, olive oil, balsamic vinegar, salt, and pepper.",
+            "Spoon the tomato mixture onto the toasted bread slices.",
+            "Serve immediately."
+          ]
+        }
+      },
+      {
+        "country": "Spain",
+        "main_course": {
+          "name": "Paella",
+          "ingredients": ["rice", "saffron", "chicken", "chorizo", "shrimp", "mussels", "peas", "bell peppers", "onion", "garlic", "tomatoes"],
+          "instructions": [
+            "Cook chicken and chorizo in a large pan until browned. Remove and set aside.",
+            "In the same pan, sauté finely chopped onions, minced garlic, and diced bell peppers until soft.",
+            "Add rice and cook until slightly toasted. Add saffron and diced tomatoes, cook briefly.",
+            "Return chicken and chorizo to the pan. Add broth and bring to a boil.",
+            "Reduce heat and simmer until rice is cooked. Add shrimp, mussels, and peas. Cook until seafood is done.",
+            "Serve hot."
+          ]
+        },
+        "dessert": {
+          "name": "Churros",
+          "ingredients": ["water", "butter", "flour", "eggs", "sugar", "cinnamon", "oil"],
+          "instructions": [
+            "In a saucepan, bring water and butter to a boil.",
+            "Add flour all at once and stir vigorously until the mixture forms a ball. Remove from heat.",
+            "Add eggs one at a time, beating well after each addition.",
+            "Heat oil in a deep pan to 375°F (190°C).",
+            "Pipe the dough into the hot oil, forming long strips. Fry until golden brown.",
+            "Drain on paper towels and roll in a mixture of sugar and cinnamon.",
+            "Serve warm."
+          ]
+        },
+        "appetizer": {
+          "name": "Gazpacho",
+          "ingredients": ["tomatoes", "cucumber", "bell pepper", "onion", "garlic", "olive oil", "vinegar", "bread", "salt", "pepper"],
+          "instructions": [
+            "Blend tomatoes, peeled cucumber, bell pepper, onion, garlic, and soaked bread in a blender until smooth.",
+            "Add olive oil and vinegar. Season with salt and pepper to taste.",
+            "Chill in the refrigerator for at least 2 hours before serving.",
+            "Serve cold, garnished with diced vegetables and a drizzle of olive oil."
+          ]
+        }
+      },
+      {
+        "country": "Germany",
+        "main_course": {
+          "name": "Sauerbraten",
+          "ingredients": ["beef roast", "vinegar", "onions", "carrots", "celery", "bay leaves", "cloves", "peppercorns", "sugar", "gingersnaps"],
+          "instructions": [
+            "Marinate beef roast in a mixture of vinegar, water, sliced onions, carrots, celery, bay leaves, cloves, and peppercorns for 2-3 days in the refrigerator.",
+            "Remove the beef from the marinade and pat dry. Reserve the marinade.",
+            "Brown the beef on all sides in a large pot. Add reserved marinade, bring to a boil, then reduce heat and simmer for 2-3 hours, or until the meat is tender.",
+            "Remove the beef and set aside. Strain the cooking liquid and return it to the pot.",
+            "Add crumbled gingersnaps and sugar to the pot. Cook until the sauce thickens.",
+            "Slice the beef and serve with the sauce."
+          ]
+        },
+        "dessert": {
+          "name": "Black Forest Cake",
+          "ingredients": ["chocolate cake", "cherry filling", "whipped cream", "kirsch", "chocolate shavings"],
+          "instructions": [
+            "Bake a chocolate cake and let it cool. Slice it into three layers.",
+            "Sprinkle each layer with kirsch.",
+            "Spread cherry filling over the first layer, followed by a layer of whipped cream.",
+            "Place the second layer of cake on top and repeat the process.",
+            "Top with the third layer of cake and cover the entire cake with whipped cream.",
+            "Decorate with chocolate shavings and cherries."
+          ]
+        },
+        "appetizer": {
+          "name": "Pretzels",
+          "ingredients": ["flour", "water", "yeast", "salt", "baking soda"],
+          "instructions": [
+            "In a bowl, mix flour, water, yeast, and salt to form a dough.",
+            "Knead the dough until smooth and elastic. Let it rise for 1 hour.",
+            "Divide the dough into pieces and roll each piece into a rope. Shape into pretzels.",
+            "Boil water and add baking soda. Dip each pretzel into the boiling water for a few seconds.",
+            "Place pretzels on a baking sheet and sprinkle with salt.",
+            "Bake at 400°F (200°C) for 12-15 minutes, or until golden brown.",
+            "Serve warm."
+          ]
+        }
+      },
+      {
+        "country": "Greece",
+        "main_course": {
+          "name": "Moussaka",
+          "ingredients": ["eggplants", "potatoes", "ground beef", "onion", "garlic", "tomatoes", "bechamel sauce", "olive oil", "cinnamon"],
+          "instructions": [
+            "Slice eggplants and potatoes, brush with olive oil, and bake until tender.",
+            "Cook ground beef with onion, garlic, and tomatoes until well done. Add cinnamon.",
+            "Layer potatoes, eggplants, and meat sauce in a baking dish. Pour bechamel sauce on top and sprinkle with cinnamon.",
+            "Bake until golden brown. Serve warm."
+          ]
+        },
+        "dessert": {
+          "name": "Baklava",
+          "ingredients": ["phyllo dough", "nuts", "butter", "honey", "sugar", "cinnamon", "water"],
+          "instructions": [
+            "Layer phyllo dough in a baking dish, brushing each layer with melted butter. Sprinkle chopped nuts and cinnamon between layers.",
+            "Bake until golden brown.",
+            "In a saucepan, combine honey, sugar, and water, and bring to a boil. Pour syrup over baked baklava.",
+            "Allow to cool before serving."
+          ]
+        },
+        "appetizer": {
+          "name": "Tzatziki",
+          "ingredients": ["yogurt", "cucumber", "garlic", "olive oil", "dill", "lemon juice", "salt", "pepper"],
+          "instructions": [
+            "Grate cucumber and squeeze out excess moisture.",
+            "In a bowl, combine yogurt, grated cucumber, minced garlic, olive oil, chopped dill, lemon juice, salt, and pepper.",
+            "Mix well and chill in the refrigerator for at least 1 hour before serving.",
+            "Serve with pita bread."
+          ]
+        }
+      },
+      {
+        "country": "United Kingdom",
+        "main_course": {
+          "name": "Fish and Chips",
+          "ingredients": ["white fish fillets", "potatoes", "flour", "beer", "baking powder", "salt", "oil"],
+          "instructions": [
+            "Peel and cut potatoes into thick slices. Soak in cold water for 30 minutes, then drain and pat dry.",
+            "Heat oil in a deep fryer to 375°F (190°C).",
+            "Fry potatoes in batches until golden and crispy. Drain on paper towels.",
+            "In a bowl, mix flour, baking powder, and a pinch of salt. Gradually add beer, whisking until smooth.",
+            "Dip fish fillets into the batter, then fry until golden brown and cooked through.",
+            "Serve hot with fries and tartar sauce."
+          ]
+        },
+        "dessert": {
+          "name": "Victoria Sponge Cake",
+          "ingredients": ["flour", "sugar", "butter", "eggs", "baking powder", "jam", "whipped cream"],
+          "instructions": [
+            "Preheat oven to 350°F (175°C). Grease and line two 8-inch round cake pans.",
+            "In a bowl, cream together butter and sugar until light and fluffy.",
+            "Add eggs one at a time, beating well after each addition.",
+            "Fold in flour and baking powder until just combined.",
+            "Divide batter between the prepared pans and bake for 20-25 minutes, or until a toothpick inserted into the center comes out clean.",
+            "Let cakes cool completely.",
+            "Spread jam and whipped cream on one cake layer, then top with the other layer.",
+            "Dust with powdered sugar before serving."
+          ]
+        },
+        "appetizer": {
+          "name": "Scotch Eggs",
+          "ingredients": ["eggs", "sausage meat", "breadcrumbs", "flour", "oil"],
+          "instructions": [
+            "Boil eggs for 6 minutes, then transfer to ice water to cool. Peel carefully.",
+            "Wrap each egg in a layer of sausage meat, ensuring it is fully covered.",
+            "Dredge the sausage-wrapped eggs in flour, then dip in beaten eggs, and coat with breadcrumbs.",
+            "Heat oil in a deep fryer to 350°F (175°C).",
+            "Fry the eggs until golden brown and crispy.",
+            "Drain on paper towels and serve hot."
+          ]
+        }
+      },
+      {
+        "country": "Portugal",
+        "main_course": {
+          "name": "Bacalhau à Brás",
+          "ingredients": ["salt cod", "potatoes", "onion", "garlic", "eggs", "parsley", "olives", "olive oil"],
+          "instructions": [
+            "Soak salt cod in water for 24 hours, changing the water several times. Drain and shred the cod.",
+            "Peel and cut potatoes into matchsticks. Fry in olive oil until golden and crispy. Drain on paper towels.",
+            "In a large pan, sauté chopped onions and minced garlic in olive oil until soft.",
+            "Add the shredded cod and cook for a few minutes.",
+            "Add the fried potatoes and mix well.",
+            "Beat eggs and pour over the mixture, stirring constantly until the eggs are just set.",
+            "Serve hot, garnished with chopped parsley and olives."
+          ]
+        },
+        "dessert": {
+          "name": "Pastéis de Nata",
+          "ingredients": ["puff pastry", "milk", "sugar", "flour", "egg yolks", "vanilla", "lemon zest", "cinnamon"],
+          "instructions": [
+            "Preheat oven to 475°F (250°C). Roll out puff pastry and cut into circles to fit muffin tins.",
+            "In a saucepan, heat milk and sugar until the sugar is dissolved. Add flour and whisk until smooth.",
+            "In a bowl, whisk together egg yolks, vanilla, lemon zest, and cinnamon. Gradually add the milk mixture, whisking constantly.",
+            "Pour the custard into the pastry-lined muffin tins.",
+            "Bake for 15-20 minutes, or until the custard is set and the pastry is golden brown.",
+            "Serve warm, dusted with powdered sugar and cinnamon."
+          ]
+        },
+        "appetizer": {
+          "name": "Caldo Verde",
+          "ingredients": ["kale", "potatoes", "onion", "garlic", "chorizo", "olive oil", "salt", "pepper"],
+          "instructions": [
+            "In a large pot, sauté chopped onions and minced garlic in olive oil until soft.",
+            "Add diced potatoes and water. Bring to a boil, then reduce heat and simmer until potatoes are tender.",
+            "Remove from heat and puree the soup until smooth.",
+            "Return to the pot and add finely shredded kale and sliced chorizo. Simmer until the kale is tender.",
+            "Season with salt and pepper to taste.",
+            "Serve hot."
+          ]
+        }
+      
+  },
+  {
+    "country": "Georgia",
+    "main_course": {
+      "name": "Khachapuri",
+      "ingredients": ["flour", "water", "yeast", "sugar", "salt", "butter", "eggs", "cheese (feta or mozzarella)"],
+      "instructions": [
+        "In a bowl, combine warm water, yeast, and a pinch of sugar. Let sit until frothy.",
+        "In a large bowl, mix flour, remaining sugar, and salt. Add yeast mixture and melted butter. Mix to form a dough.",
+        "Knead the dough until smooth and elastic. Let it rise for 1 hour.",
+        "Preheat oven to 375°F (190°C).",
+        "Divide the dough into portions and roll each into an oval shape. Fold the edges to create a border.",
+        "Fill the center with crumbled cheese.",
+        "Bake for 15-20 minutes, then crack an egg on top of each khachapuri and bake for another 5 minutes, or until the egg is set.",
+        "Serve hot."
+      ]
+    },
+    "dessert": {
+      "name": "Churchkhela",
+      "ingredients": ["grape juice", "flour", "nuts (walnuts or hazelnuts)", "sugar"],
+      "instructions": [
+        "Thread nuts onto a string to form a long strand.",
+        "In a pot, simmer grape juice and sugar until slightly thickened.",
+        "Gradually add flour, whisking constantly, until the mixture is thick and smooth.",
+        "Dip the nut strands into the mixture, coating them thoroughly.",
+        "Hang the strands to dry for several days until the coating is firm.",
+        "Serve as a chewy, sweet snack."
+      ]
+    },
+    "appetizer": {
+      "name": "Pkhali",
+      "ingredients": ["spinach", "walnuts", "garlic", "onion", "cilantro", "vinegar", "salt", "pepper"],
+      "instructions": [
+        "Blanch spinach in boiling water, then drain and squeeze out excess moisture.",
+        "In a food processor, blend walnuts, garlic, chopped onion, and cilantro until smooth.",
+        "Mix the walnut mixture with the spinach. Season with vinegar, salt, and pepper.",
+        "Shape into small patties and chill before serving."
+      ]
+    }
+  },
+  {
+    "country": "Greece",
+    "main_course": {
+      "name": "Moussaka",
+      "ingredients": ["eggplants", "potatoes", "ground beef", "onion", "garlic", "tomatoes", "bechamel sauce", "olive oil", "cinnamon"],
+      "instructions": [
+        "Slice eggplants and potatoes, brush with olive oil, and bake until tender.",
+        "Cook ground beef with onion, garlic, and tomatoes until well done. Add cinnamon.",
+        "Layer potatoes, eggplants, and meat sauce in a baking dish. Pour bechamel sauce on top and sprinkle with cinnamon.",
+        "Bake until golden brown. Serve warm."
+      ]
+    },
+    "dessert": {
+      "name": "Baklava",
+      "ingredients": ["phyllo dough", "nuts", "butter", "honey", "sugar", "cinnamon", "water"],
+      "instructions": [
+        "Layer phyllo dough in a baking dish, brushing each layer with melted butter. Sprinkle chopped nuts and cinnamon between layers.",
+        "Bake until golden brown.",
+        "In a saucepan, combine honey, sugar, and water, and bring to a boil. Pour syrup over baked baklava.",
+        "Allow to cool before serving."
+      ]
+    },
+    "appetizer": {
+      "name": "Tzatziki",
+      "ingredients": ["yogurt", "cucumber", "garlic", "olive oil", "dill", "lemon juice", "salt", "pepper"],
+      "instructions": [
+        "Grate cucumber and squeeze out excess moisture.",
+        "In a bowl, combine yogurt, grated cucumber, minced garlic, olive oil, chopped dill, lemon juice, salt, and pepper.",
+        "Mix well and chill in the refrigerator for at least 1 hour before serving.",
+        "Serve with pita bread."
+      ]
+    }
+  },
+  {
+    "country": "Hungary",
+    "main_course": {
+      "name": "Goulash",
+      "ingredients": ["beef", "onions", "garlic", "paprika", "tomatoes", "potatoes", "carrots", "bell peppers", "beef broth", "caraway seeds", "salt", "pepper"],
+      "instructions": [
+        "In a large pot, brown beef on all sides. Remove and set aside.",
+        "In the same pot, sauté chopped onions and minced garlic until soft.",
+        "Add paprika and stir well.",
+        "Return beef to the pot. Add chopped tomatoes, diced potatoes, sliced carrots, chopped bell peppers, and beef broth.",
+        "Add caraway seeds, salt, and pepper. Bring to a boil, then reduce heat and simmer for 1-2 hours.",
+        "Serve hot with crusty bread."
+      ]
+    },
+    "dessert": {
+      "name": "Dobos Torte",
+      "ingredients": ["flour", "sugar", "eggs", "butter", "chocolate", "vanilla extract"],
+      "instructions": [
+        "Preheat oven to 350°F (175°C). Grease and flour cake pans.",
+        "In a bowl, beat egg yolks and sugar until pale. Add melted butter and vanilla extract.",
+        "Fold in flour until just combined.",
+        "In another bowl, beat egg whites until stiff peaks form. Gently fold into the batter.",
+        "Divide batter between prepared pans and bake for 15-20 minutes, or until a toothpick inserted into the center comes out clean.",
+        "Let cakes cool completely.",
+        "For the frosting, melt chocolate and butter together. Let cool slightly before spreading between cake layers and over the top and sides.",
+        "Serve with a drizzle of caramel on top."
+      ]
+    },
+    "appetizer": {
+      "name": "Lángos",
+      "ingredients": ["flour", "yeast", "milk", "sour cream", "garlic", "salt", "oil"],
+      "instructions": [
+        "In a bowl, combine warm milk and yeast. Let sit until frothy.",
+        "In a large bowl, mix flour and salt. Add yeast mixture and mix to form a dough.",
+        "Knead the dough until smooth and elastic. Let it rise for 1 hour.",
+        "Divide the dough into pieces and roll each piece into a flat disc.",
+        "Heat oil in a deep fryer to 350°F (175°C). Fry the dough discs until golden brown.",
+        "Drain on paper towels and rub with a cut garlic clove.",
+        "Serve warm with sour cream."
+      ]
+    }
+  },
+  {
+    "country": "Ireland",
+    "main_course": {
+      "name": "Irish Stew",
+      "ingredients": ["lamb", "potatoes", "carrots", "onions", "leeks", "parsley", "salt", "pepper"],
+      "instructions": [
+        "In a large pot, brown lamb on all sides.",
+        "Add chopped onions, leeks, and carrots. Cook until vegetables are softened.",
+        "Add peeled and chopped potatoes and cover with water.",
+        "Bring to a boil, then reduce heat and simmer for 1-2 hours, or until the meat is tender.",
+        "Season with salt and pepper to taste.",
+        "Serve hot, garnished with chopped parsley."
+      ]
+    },
+    "dessert": {
+      "name": "Baileys Cheesecake",
+      "ingredients": ["cream cheese", "sugar", "Baileys Irish Cream", "eggs", "whipping cream", "chocolate chips", "cookie crust"],
+      "instructions": [
+        "Preheat oven to 350°F (175°C).",
+        "In a bowl, beat cream cheese and sugar until smooth.",
+        "Add Baileys Irish Cream and eggs, one at a time, beating well after each addition.",
+        "Pour the mixture into a prepared cookie crust.",
+        "Bake for 45-50 minutes, or until set.",
+        "Let cool and refrigerate for at least 4 hours.",
+        "Top with whipped cream and chocolate chips before serving."
+      ]
+    },
+    "appetizer": {
+      "name": "Smoked Salmon and Brown Bread",
+      "ingredients": ["smoked salmon", "brown bread", "butter", "lemon", "capers", "dill"],
+      "instructions": [
+        "Spread butter on slices of brown bread.",
+        "Top with smoked salmon, a squeeze of lemon, capers, and fresh dill.",
+        "Serve immediately."
+      ]
+    }
+  },
+  {
+    "country": "Iceland",
+    "main_course": {
+      "name": "Plokkfiskur",
+      "ingredients": ["cod", "potatoes", "onions", "milk", "butter", "flour", "salt", "pepper"],
+      "instructions": [
+        "Boil cod and potatoes until tender. Flake the fish and chop the potatoes.",
+        "In a pan, melt butter and sauté chopped onions until soft.",
+        "Add flour and cook for a minute. Gradually add milk, stirring constantly until thickened.",
+        "Add flaked fish and chopped potatoes to the sauce. Season with salt and pepper.",
+        "Cook until heated through.",
+        "Serve hot."
+      ]
+    },
+    "dessert": {
+      "name": "Skyr Cake",
+      "ingredients": ["skyr", "sugar", "vanilla extract", "gelatin", "whipping cream", "cookie crust"],
+      "instructions": [
+        "In a bowl, mix skyr, sugar, and vanilla extract until smooth.",
+        "Dissolve gelatin in a small amount of hot water and add to the skyr mixture.",
+        "Whip the cream until stiff peaks form and fold into the skyr mixture.",
+        "Pour the mixture into a prepared cookie crust.",
+        "Chill for at least 4 hours before serving."
+      ]
+    },
+    "appetizer": {
+      "name": "Harðfiskur",
+      "ingredients": ["dried fish", "butter"],
+      "instructions": [
+        "Serve thin slices of dried fish with a side of butter for dipping.",
+        "Enjoy as a traditional Icelandic snack."
+      ]
+    }
+  },
+  {
+    "country": "Italy",
+    "main_course": {
+      "name": "Lasagna",
+      "ingredients": ["lasagna noodles", "ground beef", "tomato sauce", "onion", "garlic", "ricotta cheese", "mozzarella cheese", "parmesan cheese", "egg", "basil", "oregano", "salt", "pepper"],
+      "instructions": [
+        "Preheat oven to 375°F (190°C).",
+        "Cook lasagna noodles according to package instructions. Drain and set aside.",
+        "In a large pan, sauté chopped onion and minced garlic until soft. Add ground beef and cook until browned. Stir in tomato sauce, basil, oregano, salt, and pepper. Simmer for 20 minutes.",
+        "In a bowl, mix ricotta cheese, beaten egg, and grated parmesan cheese.",
+        "In a baking dish, spread a layer of meat sauce. Top with a layer of lasagna noodles, then a layer of ricotta mixture, and a layer of shredded mozzarella cheese. Repeat layers, ending with mozzarella cheese.",
+        "Cover with foil and bake for 25 minutes. Remove foil and bake for an additional 25 minutes, or until the cheese is bubbly and golden brown.",
+        "Let rest for 10 minutes before serving."
+      ]
+    },
+    "dessert": {
+      "name": "Tiramisu",
+      "ingredients": ["ladyfingers", "espresso", "mascarpone cheese", "eggs", "sugar", "cocoa powder", "rum"],
+      "instructions": [
+        "Brew strong espresso and let cool. Add a splash of rum.",
+        "In a bowl, whisk egg yolks and sugar until pale and thick. Fold in mascarpone cheese until smooth.",
+        "In another bowl, beat egg whites until stiff peaks form. Gently fold into the mascarpone mixture.",
+        "Dip ladyfingers in the espresso mixture and arrange in a single layer in a serving dish.",
+        "Spread half of the mascarpone mixture over the ladyfingers. Repeat with another layer of dipped ladyfingers and the remaining mascarpone mixture.",
+        "Chill for at least 4 hours, or overnight.",
+        "Dust with cocoa powder before serving."
+      ]
+    },
+    "appetizer": {
+      "name": "Bruschetta",
+      "ingredients": ["baguette", "tomatoes", "garlic", "basil", "olive oil", "balsamic vinegar", "salt", "pepper"],
+      "instructions": [
+        "Preheat the oven to 400°F (200°C). Slice the baguette and arrange the slices on a baking sheet.",
+        "Toast the bread slices in the oven until golden brown.",
+        "In a bowl, combine diced tomatoes, minced garlic, chopped basil, olive oil, balsamic vinegar, salt, and pepper.",
+        "Spoon the tomato mixture onto the toasted bread slices.",
+        "Serve immediately."
+      ]
+    }
+  },
+  {
+    "country": "Kosovo",
+    "main_course": {
+      "name": "Flija",
+      "ingredients": ["flour", "water", "butter", "yogurt", "salt"],
+      "instructions": [
+        "In a bowl, mix flour, water, and salt to form a batter.",
+        "Preheat a large skillet and brush with melted butter.",
+        "Pour a thin layer of batter into the skillet and cook until set.",
+        "Brush with more butter and repeat the process, layering the batter and butter until all the batter is used.",
+        "Serve with yogurt."
+      ]
+    },
+    "dessert": {
+      "name": "Baklava",
+      "ingredients": ["phyllo dough", "walnuts", "butter", "sugar", "water", "lemon juice", "honey"],
+      "instructions": [
+        "Preheat oven to 350°F (175°C).",
+        "Layer phyllo dough in a baking dish, brushing each layer with melted butter. Sprinkle chopped walnuts between layers.",
+        "Bake until golden brown.",
+        "In a saucepan, combine sugar, water, lemon juice, and honey. Bring to a boil, then simmer for 10 minutes.",
+        "Pour syrup over the baked baklava and let it cool before serving."
+      ]
+    },
+    "appetizer": {
+      "name": "Ajvar",
+      "ingredients": ["red bell peppers", "eggplant", "garlic", "olive oil", "vinegar", "salt"],
+      "instructions": [
+        "Roast red bell peppers and eggplant until charred. Peel and seed them.",
+        "In a food processor, blend peppers, eggplant, garlic, olive oil, vinegar, and salt until smooth.",
+        "Serve as a spread with bread or crackers."
+      ]
+    }
+  },
+  {
+    "country": "Latvia",
+    "main_course": {
+      "name": "Speķa Pīrāgi",
+      "ingredients": ["flour", "milk", "yeast", "sugar", "butter", "eggs", "bacon", "onions", "salt", "pepper"],
+      "instructions": [
+        "In a bowl, combine warm milk, yeast, and a pinch of sugar. Let sit until frothy.",
+        "In a large bowl, mix flour, sugar, and salt. Add yeast mixture, melted butter, and eggs. Mix to form a dough.",
+        "Knead the dough until smooth and elastic. Let it rise for 1 hour.",
+        "Cook chopped bacon and onions in a pan until crispy. Let cool.",
+        "Roll out the dough and cut into circles. Place a spoonful of the bacon mixture in the center of each circle. Fold and seal the edges.",
+        "Place pīrāgi on a baking sheet and let rise for 30 minutes.",
+        "Preheat oven to 375°F (190°C). Brush pīrāgi with beaten egg and bake for 15-20 minutes, or until golden brown.",
+        "Serve warm."
+      ]
+    },
+    "dessert": {
+      "name": "Rūpjmaizes Kārtojums (Layered Rye Bread Dessert)",
+      "ingredients": ["rye bread", "sugar", "cinnamon", "whipping cream", "cranberries"],
+      "instructions": [
+        "Crumble rye bread and toast it in a pan with sugar and cinnamon until crispy.",
+        "Whip the cream until stiff peaks form.",
+        "In serving glasses, layer the toasted rye bread, whipped cream, and cranberries.",
+        "Repeat the layers until the glasses are full, ending with a layer of whipped cream.",
+        "Chill before serving."
+      ]
+    },
+    "appetizer": {
+      "name": "Rasols (Latvian Potato Salad)",
+      "ingredients": ["potatoes", "carrots", "peas", "pickles", "eggs", "ham", "mayonnaise", "mustard", "salt", "pepper"],
+      "instructions": [
+        "Boil potatoes and carrots until tender. Let cool, then dice.",
+        "Boil eggs until hard-boiled, then dice.",
+        "Dice ham and pickles.",
+        "In a large bowl, combine diced potatoes, carrots, eggs, ham, pickles, and peas.",
+        "Add mayonnaise and mustard. Mix well.",
+        "Season with salt and pepper to taste.",
+        "Chill before serving."
+      ]
+    }
+  },
+  {
+    "country": "Liechtenstein",
+    "main_course": {
+      "name": "Käsknöpfle",
+      "ingredients": ["flour", "eggs", "milk", "salt", "cheese", "onions", "butter"],
+      "instructions": [
+        "In a bowl, mix flour, eggs, milk, and salt to form a dough.",
+        "Bring a large pot of salted water to a boil. Using a spaetzle maker, drop small pieces of dough into the boiling water.",
+        "Cook until they float to the surface. Remove with a slotted spoon.",
+        "In a pan, melt butter and sauté chopped onions until golden brown.",
+        "Layer the spaetzle with grated cheese and sautéed onions in a baking dish.",
+        "Bake at 350°F (175°C) for 10-15 minutes, or until the cheese is melted.",
+        "Serve hot."
+      ]
+    },
+    "dessert": {
+      "name": "Ribel",
+      "ingredients": ["cornmeal", "milk", "water", "butter", "sugar", "cinnamon"],
+      "instructions": [
+        "In a saucepan, combine cornmeal, milk, and water. Cook over low heat, stirring constantly, until thickened.",
+        "In a pan, melt butter and add the cooked cornmeal mixture.",
+        "Cook until golden brown and crispy, stirring occasionally.",
+        "Serve with sugar and cinnamon."
+      ]
+    },
+    "appetizer": {
+      "name": "Geräucherte Forelle (Smoked Trout)",
+      "ingredients": ["smoked trout", "horseradish cream", "lemon", "dill"],
+      "instructions": [
+        "Serve thin slices of smoked trout with a side of horseradish cream, lemon wedges, and fresh dill.",
+        "Enjoy as a traditional appetizer."
+      ]
+    }
+  },
+  {
+    "country": "Lithuania",
+    "main_course": {
+      "name": "Cepelinai (Zeppelin)",
+      "ingredients": ["potatoes", "ground pork", "onion", "salt", "pepper", "bacon", "sour cream"],
+      "instructions": [
+        "Peel and grate raw potatoes. Squeeze out excess moisture and save the starch.",
+        "Boil some potatoes and mash them. Mix with the raw grated potatoes and potato starch.",
+        "In a bowl, mix ground pork with finely chopped onion, salt, and pepper.",
+        "Shape the potato mixture into patties, place a spoonful of pork filling in the center, and shape into a zeppelin shape.",
+        "Bring a large pot of salted water to a boil. Reduce heat and gently drop in the cepelinai. Simmer for 25-30 minutes.",
+        "In a pan, cook chopped bacon until crispy. Remove from heat and mix with sour cream.",
+        "Serve the cepelinai hot, topped with the bacon and sour cream mixture."
+      ]
+    },
+    "dessert": {
+      "name": "Šakotis (Tree Cake)",
+      "ingredients": ["eggs", "sugar", "butter", "flour", "cream"],
+      "instructions": [
+        "In a bowl, beat eggs and sugar until light and fluffy.",
+        "Add melted butter and cream. Mix well.",
+        "Gradually add flour, mixing until a smooth batter forms.",
+        "Pour the batter into a mold and bake in a preheated oven at 350°F (175°C) for 30-40 minutes, or until golden brown.",
+        "Let the cake cool before removing from the mold.",
+        "Serve sliced."
+      ]
+    },
+    "appetizer": {
+      "name": "Šaltibarščiai (Cold Beet Soup)",
+      "ingredients": ["beets", "cucumber", "dill", "kefir", "sour cream", "boiled eggs", "green onions", "salt", "pepper"],
+      "instructions": [
+        "Boil beets until tender. Peel and grate them.",
+        "Chop cucumber, dill, and green onions.",
+        "In a large bowl, combine grated beets, chopped cucumber, dill, and green onions.",
+        "Add kefir and sour cream. Mix well.",
+        "Season with salt and pepper to taste.",
+        "Chill in the refrigerator for at least 1 hour.",
+        "Serve cold, garnished with sliced boiled eggs."
+      ]
+    }
+  },
+  {
+    "country": "Luxembourg",
+    "main_course": {
+      "name": "Judd mat Gaardebounen (Smoked Pork with Broad Beans)",
+      "ingredients": ["smoked pork collar", "broad beans", "potatoes", "onions", "parsley", "salt", "pepper"],
+      "instructions": [
+        "In a large pot, cover the smoked pork collar with water and bring to a boil. Simmer for 1-2 hours, or until the meat is tender.",
+        "In a separate pot, boil broad beans and peeled, chopped potatoes until tender. Drain.",
+        "Sauté chopped onions in butter until golden brown.",
+        "Mix the broad beans, potatoes, and onions. Season with salt and pepper.",
+        "Serve the smoked pork collar with the broad bean mixture and garnish with chopped parsley."
+      ]
+    },
+    "dessert": {
+      "name": "Quetschentaart (Plum Tart)",
+      "ingredients": ["plums", "flour", "sugar", "butter", "eggs", "milk"],
+      "instructions": [
+        "Preheat oven to 350°F (175°C).",
+        "In a bowl, mix flour, sugar, butter, eggs, and milk to form a dough.",
+        "Roll out the dough and place in a greased tart pan.",
+        "Halve and pit the plums, then arrange them on the dough.",
+        "Sprinkle with sugar.",
+        "Bake for 25-30 minutes, or until the crust is golden brown.",
+        "Let cool before serving."
+      ]
+    },
+    "appetizer": {
+      "name": "Bouneschlupp (Green Bean Soup)",
+      "ingredients": ["green beans", "potatoes", "onions", "bacon", "cream", "salt", "pepper"],
+      "instructions": [
+        "In a pot, cook chopped bacon until crispy. Remove and set aside.",
+        "In the same pot, sauté chopped onions until golden brown.",
+        "Add chopped green beans and potatoes. Cover with water and bring to a boil. Reduce heat and simmer until vegetables are tender.",
+        "Puree half of the soup, then return to the pot.",
+        "Stir in cream and season with salt and pepper.",
+        "Serve hot, garnished with crispy bacon."
+      ]
+    }
+  },
+  {
+    "country": "North Macedonia",
+    "main_course": {
+      "name": "Tavče Gravče",
+      "ingredients": ["white beans", "onions", "red bell pepper", "garlic", "oil", "paprika", "salt", "pepper"],
+      "instructions": [
+        "Soak white beans overnight. Drain and rinse.",
+        "In a pot, cook beans in water until tender. Drain and set aside.",
+        "In a pan, sauté chopped onions, red bell pepper, and minced garlic in oil until soft.",
+        "Add paprika, salt, and pepper. Stir in cooked beans.",
+        "Transfer to a baking dish and bake at 350°F (175°C) for 30 minutes.",
+        "Serve hot."
+      ]
+    },
+    "dessert": {
+      "name": "Kozinjak",
+      "ingredients": ["flour", "sugar", "milk", "butter", "eggs", "yeast", "vanilla extract"],
+      "instructions": [
+        "In a small bowl, combine warm milk, yeast, and a pinch of sugar. Let sit until frothy.",
+        "In a large bowl, mix flour, sugar, and vanilla extract. Add yeast mixture, melted butter, and beaten eggs. Mix to form a dough.",
+        "Knead the dough until smooth and elastic. Let it rise for 1-2 hours.",
+        "Shape the dough into a braided loaf and place in a greased loaf pan. Let rise for another 30 minutes.",
+        "Preheat oven to 350°F (175°C). Bake for 30-40 minutes, or until golden brown.",
+        "Let cool before slicing and serving."
+      ]
+    },
+    "appetizer": {
+      "name": "Ajvar",
+      "ingredients": ["red bell peppers", "eggplant", "garlic", "olive oil", "vinegar", "salt"],
+      "instructions": [
+        "Roast red bell peppers and eggplant until charred. Peel and seed them.",
+        "In a food processor, blend peppers, eggplant, garlic, olive oil, vinegar, and salt until smooth.",
+        "Serve as a spread with bread or crackers."
+      ]
+    }
+  },
+  {
+    "country": "Malta",
+    "main_course": {
+      "name": "Fenek Moqli (Fried Rabbit)",
+      "ingredients": ["rabbit", "garlic", "white wine", "olive oil", "salt", "pepper", "parsley"],
+      "instructions": [
+        "Cut rabbit into pieces and marinate in white wine, minced garlic, salt, and pepper for several hours.",
+        "Heat olive oil in a large pan over medium heat.",
+        "Remove rabbit from marinade and fry until golden brown and cooked through.",
+        "Sprinkle with chopped parsley before serving.",
+        "Serve hot with potatoes."
+      ]
+    },
+    "dessert": {
+      "name": "Kannoli",
+      "ingredients": ["ricotta cheese", "sugar", "cinnamon", "chocolate chips", "cannoli shells"],
+      "instructions": [
+        "In a bowl, mix ricotta cheese, sugar, cinnamon, and chocolate chips.",
+        "Fill cannoli shells with the ricotta mixture.",
+        "Chill before serving.",
+        "Dust with powdered sugar if desired."
+      ]
+    },
+    "appetizer": {
+      "name": "Hobz biz-Zejt (Bread with Oil)",
+      "ingredients": ["crusty bread", "tomatoes", "olive oil", "capers", "olives", "tuna", "salt", "pepper"],
+      "instructions": [
+        "Slice bread and rub with cut tomatoes.",
+        "Drizzle with olive oil.",
+        "Top with capers, olives, and tuna.",
+        "Season with salt and pepper.",
+        "Serve immediately."
+      ]
+    }
+  },
+
+  {
+    "country": "Malta",
+    "main_course": {
+      "name": "Fenek Moqli (Fried Rabbit)",
+      "ingredients": ["rabbit", "garlic", "white wine", "olive oil", "salt", "pepper", "parsley"],
+      "instructions": [
+        "Cut rabbit into pieces and marinate in white wine, minced garlic, salt, and pepper for several hours.",
+        "Heat olive oil in a large pan over medium heat.",
+        "Remove rabbit from marinade and fry until golden brown and cooked through.",
+        "Sprinkle with chopped parsley before serving.",
+        "Serve hot with potatoes."
+      ]
+    },
+    "dessert": {
+      "name": "Kannoli",
+      "ingredients": ["ricotta cheese", "sugar", "cinnamon", "chocolate chips", "cannoli shells"],
+      "instructions": [
+        "In a bowl, mix ricotta cheese, sugar, cinnamon, and chocolate chips.",
+        "Fill cannoli shells with the ricotta mixture.",
+        "Chill before serving.",
+        "Dust with powdered sugar if desired."
+      ]
+    },
+    "appetizer": {
+      "name": "Hobz biz-Zejt (Bread with Oil)",
+      "ingredients": ["crusty bread", "tomatoes", "olive oil", "capers", "olives", "tuna", "salt", "pepper"],
+      "instructions": [
+        "Slice bread and rub with cut tomatoes.",
+        "Drizzle with olive oil.",
+        "Top with capers, olives, and tuna.",
+        "Season with salt and pepper.",
+        "Serve immediately."
+      ]
+    }
+  },
+  {
+    "country": "Moldova",
+    "main_course": {
+      "name": "Mămăligă",
+      "ingredients": ["cornmeal", "water", "salt", "butter", "cheese"],
+      "instructions": [
+        "In a large pot, bring water and salt to a boil.",
+        "Gradually add cornmeal, stirring constantly to prevent lumps.",
+        "Reduce heat and cook, stirring frequently, until thickened, about 20-30 minutes.",
+        "Stir in butter until melted.",
+        "Serve hot with crumbled cheese on top."
+      ]
+    },
+    "dessert": {
+      "name": "Plăcintă",
+      "ingredients": ["flour", "water", "salt", "butter", "apples", "sugar", "cinnamon"],
+      "instructions": [
+        "In a bowl, mix flour, water, salt, and melted butter to form a dough. Let it rest for 30 minutes.",
+        "Roll out the dough and cut into squares.",
+        "In a separate bowl, mix grated apples, sugar, and cinnamon.",
+        "Place a spoonful of the apple mixture in the center of each dough square. Fold and seal the edges to form a pocket.",
+        "Bake at 350°F (175°C) for 20-25 minutes, or until golden brown.",
+        "Serve warm."
+      ]
+    },
+    "appetizer": {
+      "name": "Zama",
+      "ingredients": ["chicken", "carrots", "celery", "onion", "potatoes", "vermicelli", "dill", "parsley", "salt", "pepper"],
+      "instructions": [
+        "In a large pot, cook chicken with chopped carrots, celery, and onion until the meat is tender.",
+        "Remove the chicken and shred the meat.",
+        "Add diced potatoes and vermicelli to the pot and cook until the potatoes are tender.",
+        "Return the chicken to the pot and season with salt and pepper.",
+        "Serve hot, garnished with chopped dill and parsley."
+      ]
+    }
+  },
+  {
+    "country": "Monaco",
+    "main_course": {
+      "name": "Barbagiuan",
+      "ingredients": ["swiss chard", "ricotta cheese", "parmesan cheese", "egg", "flour", "oil", "salt", "pepper"],
+      "instructions": [
+        "Blanch swiss chard in boiling water, then drain and chop finely.",
+        "In a bowl, mix swiss chard, ricotta cheese, grated parmesan cheese, and a beaten egg. Season with salt and pepper.",
+        "In another bowl, mix flour and water to form a dough. Roll out thinly and cut into squares.",
+        "Place a spoonful of filling on each square, fold in half, and seal the edges.",
+        "Heat oil in a deep fryer to 350°F (175°C). Fry the barbagiuans until golden brown.",
+        "Drain on paper towels and serve hot."
+      ]
+    },
+    "dessert": {
+      "name": "Fougasse Monegasque",
+      "ingredients": ["flour", "sugar", "yeast", "milk", "orange blossom water", "anise seeds", "nuts", "raisins"],
+      "instructions": [
+        "In a bowl, combine warm milk and yeast. Let sit until frothy.",
+        "In a large bowl, mix flour, sugar, and a pinch of salt. Add yeast mixture and orange blossom water. Mix to form a dough.",
+        "Knead the dough until smooth and elastic. Let it rise for 1 hour.",
+        "Preheat oven to 375°F (190°C).",
+        "Mix anise seeds, chopped nuts, and raisins into the dough.",
+        "Roll out the dough and shape it into a flat oval. Make several cuts in the dough to form a leaf pattern.",
+        "Bake for 20-25 minutes, or until golden brown.",
+        "Let cool before serving."
+      ]
+    },
+    "appetizer": {
+      "name": "Socca",
+      "ingredients": ["chickpea flour", "water", "olive oil", "salt", "pepper"],
+      "instructions": [
+        "In a bowl, mix chickpea flour, water, olive oil, salt, and pepper to form a batter.",
+        "Let the batter rest for 30 minutes.",
+        "Preheat oven to 450°F (230°C).",
+        "Pour the batter into a large, well-oiled baking pan.",
+        "Bake for 10-15 minutes, or until the socca is golden and crispy around the edges.",
+        "Cut into pieces and serve hot."
+      ]
+    }
+  },
+  {
+    "country": "Montenegro",
+    "main_course": {
+      "name": "Japraci",
+      "ingredients": ["collard greens", "ground beef", "rice", "onion", "garlic", "paprika", "salt", "pepper"],
+      "instructions": [
+        "Blanch collard green leaves in boiling water until softened. Drain and set aside.",
+        "In a bowl, mix ground beef, cooked rice, finely chopped onion, minced garlic, paprika, salt, and pepper.",
+        "Place a spoonful of the meat mixture on each collard green leaf and roll tightly, tucking in the sides.",
+        "In a large pot, layer the rolls and add water to cover.",
+        "Simmer for 1-2 hours, or until the meat is cooked through.",
+        "Serve hot."
+      ]
+    },
+    "dessert": {
+      "name": "Priganice",
+      "ingredients": ["flour", "water", "yeast", "sugar", "salt", "oil", "honey"],
+      "instructions": [
+        "In a bowl, mix flour, water, yeast, sugar, and salt to form a dough. Let it rise for 1 hour.",
+        "Heat oil in a deep fryer to 350°F (175°C).",
+        "Drop spoonfuls of dough into the hot oil and fry until golden brown.",
+        "Drain on paper towels and drizzle with honey.",
+        "Serve warm."
+      ]
+    },
+    "appetizer": {
+      "name": "Njeguški Pršut",
+      "ingredients": ["prosciutto", "cheese", "olives", "bread"],
+      "instructions": [
+        "Arrange slices of prosciutto, cheese, and olives on a platter.",
+        "Serve with fresh bread."
+      ]
+    }
+  },
+  {
+    "country": "Norway",
+    "main_course": {
+      "name": "Fårikål",
+      "ingredients": ["lamb", "cabbage", "peppercorns", "flour", "water", "salt"],
+      "instructions": [
+        "Cut the lamb into pieces and chop the cabbage into wedges.",
+        "In a large pot, layer lamb and cabbage, sprinkling peppercorns and flour between layers.",
+        "Add water to cover the ingredients and bring to a boil.",
+        "Reduce heat and simmer for 2-3 hours, or until the meat is tender.",
+        "Season with salt to taste.",
+        "Serve hot with boiled potatoes."
+      ]
+    },
+    "dessert": {
+      "name": "Kransekake",
+      "ingredients": ["almond flour", "sugar", "egg whites"],
+      "instructions": [
+        "Preheat oven to 350°F (175°C).",
+        "In a bowl, mix almond flour and sugar. Add egg whites and mix until a dough forms.",
+        "Roll the dough into long ropes and form into rings of varying sizes.",
+        "Bake for 10-12 minutes, or until golden brown.",
+        "Stack the rings to form a tower and decorate with icing."
+      ]
+    },
+    "appetizer": {
+      "name": "Gravlaks",
+      "ingredients": ["salmon", "salt", "sugar", "dill", "pepper"],
+      "instructions": [
+        "In a bowl, mix salt, sugar, and pepper.",
+        "Rub the mixture all over the salmon fillet.",
+        "Place a generous amount of chopped fresh dill on top of the salmon.",
+        "Wrap the salmon tightly in plastic wrap and place in a dish.",
+        "Refrigerate for 48-72 hours, turning the salmon every 12 hours.",
+        "Slice the salmon thinly and serve with mustard sauce."
+      ]
+    }
+  },
+  {
+    "country": "Netherlands",
+    "main_course": {
+      "name": "Stamppot",
+      "ingredients": ["potatoes", "kale", "smoked sausage", "milk", "butter", "salt", "pepper"],
+      "instructions": [
+        "Peel and dice potatoes. Boil in salted water until tender.",
+        "In a separate pot, cook chopped kale until tender. Drain and set aside.",
+        "In a small pot, heat milk and butter until melted.",
+        "Drain potatoes and mash with the milk and butter mixture until smooth.",
+        "Stir in cooked kale and season with salt and pepper.",
+        "Cook smoked sausage according to package instructions. Slice and serve alongside the stamppot.",
+        "Serve hot."
+      ]
+    },
+    "dessert": {
+      "name": "Stroopwafels",
+      "ingredients": ["flour", "yeast", "milk", "butter", "sugar", "egg", "brown sugar", "cinnamon", "syrup"],
+      "instructions": [
+        "In a bowl, combine warm milk and yeast. Let sit until frothy.",
+        "In a large bowl, mix flour, sugar, and a pinch of salt. Add yeast mixture, melted butter, and egg. Mix until a dough forms.",
+        "Knead the dough until smooth and elastic. Let it rise for 1 hour.",
+        "Roll out the dough and cut into small circles.",
+        "Heat a waffle iron and cook the dough circles until golden brown.",
+        "For the filling, heat syrup, brown sugar, butter, and cinnamon in a saucepan until smooth.",
+        "Slice each waffle in half horizontally and spread with the syrup mixture.",
+        "Press the halves back together and serve warm."
+      ]
+    },
+    "appetizer": {
+      "name": "Bitterballen",
+      "ingredients": ["beef", "butter", "flour", "beef broth", "parsley", "salt", "pepper", "nutmeg", "breadcrumbs", "eggs", "oil"],
+      "instructions": [
+        "In a pot, cook beef in water until tender. Remove beef and chop finely.",
+        "In a large pan, melt butter and add flour to form a roux. Gradually add beef broth, stirring constantly until thickened.",
+        "Add chopped beef, finely chopped parsley, salt, pepper, and nutmeg. Mix well and let cool.",
+        "Form the mixture into small balls. Roll in breadcrumbs, dip in beaten eggs, and coat with breadcrumbs again.",
+        "Heat oil in a deep fryer to 350°F (175°C). Fry bitterballen until golden brown.",
+        "Drain on paper towels and serve hot with mustard."
+      ]
+    }
+  },
+  {
+    "country": "Poland",
+    "main_course": {
+      "name": "Bigos",
+      "ingredients": ["sauerkraut", "fresh cabbage", "pork", "bacon", "kielbasa", "onions", "mushrooms", "prunes", "tomato paste", "bay leaves", "peppercorns", "caraway seeds", "allspice", "salt", "pepper"],
+      "instructions": [
+        "In a large pot, cook chopped bacon until crispy. Remove and set aside.",
+        "In the same pot, brown diced pork on all sides. Remove and set aside.",
+        "Add chopped onions and sliced mushrooms to the pot and sauté until soft.",
+        "Return bacon and pork to the pot. Add sauerkraut, shredded fresh cabbage, sliced kielbasa, chopped prunes, tomato paste, bay leaves, peppercorns, caraway seeds, and allspice.",
+        "Add enough water to cover the ingredients. Bring to a boil, then reduce heat and simmer for 2-3 hours, stirring occasionally.",
+        "Season with salt and pepper to taste.",
+        "Serve hot."
+      ]
+    },
+    "dessert": {
+      "name": "Paczki",
+      "ingredients": ["flour", "sugar", "milk", "yeast", "butter", "egg yolks", "salt", "jam", "powdered sugar"],
+      "instructions": [
+        "In a bowl, combine warm milk, yeast, and a pinch of sugar. Let sit until frothy.",
+        "In a large bowl, mix flour, sugar, and salt. Add yeast mixture, melted butter, and egg yolks. Mix until a dough forms.",
+        "Knead the dough until smooth and elastic. Let it rise for 1 hour.",
+        "Roll out the dough and cut into circles. Place a spoonful of jam in the center of each circle. Fold and seal the edges to form a ball.",
+        "Let the paczki rise for another 30 minutes.",
+        "Heat oil in a deep fryer to 350°F (175°C). Fry paczki until golden brown on all sides.",
+        "Drain on paper towels and dust with powdered sugar.",
+        "Serve warm."
+      ]
+    },
+    "appetizer": {
+      "name": "Pierogi",
+      "ingredients": ["flour", "egg", "sour cream", "butter", "potatoes", "cheese", "onion", "salt", "pepper"],
+      "instructions": [
+        "In a bowl, mix flour, egg, sour cream, and melted butter to form a dough. Knead until smooth and elastic. Let it rest for 30 minutes.",
+        "Boil potatoes until tender. Mash with cheese, sautéed onions, salt, and pepper.",
+        "Roll out the dough and cut into circles. Place a spoonful of filling in the center of each circle. Fold and seal the edges to form dumplings.",
+        "Bring a large pot of salted water to a boil. Cook pierogi in batches until they float to the surface.",
+        "Remove with a slotted spoon and serve hot, optionally frying them in butter for added flavor."
+      ]
+    }
+  },
+  {
+    "country": "Portugal",
+    "main_course": {
+      "name": "Bacalhau à Brás",
+      "ingredients": ["salt cod", "potatoes", "onion", "garlic", "eggs", "parsley", "olives", "olive oil"],
+      "instructions": [
+        "Soak salt cod in water for 24 hours, changing the water several times. Drain and shred the cod.",
+        "Peel and cut potatoes into matchsticks. Fry in olive oil until golden and crispy. Drain on paper towels.",
+        "In a large pan, sauté chopped onions and minced garlic in olive oil until soft.",
+        "Add the shredded cod and cook for a few minutes.",
+        "Add the fried potatoes and mix well.",
+        "Beat eggs and pour over the mixture, stirring constantly until the eggs are just set.",
+        "Serve hot, garnished with chopped parsley and olives."
+      ]
+    },
+    "dessert": {
+      "name": "Pastéis de Nata",
+      "ingredients": ["puff pastry", "milk", "sugar", "flour", "egg yolks", "vanilla", "lemon zest", "cinnamon"],
+      "instructions": [
+        "Preheat oven to 475°F (250°C). Roll out puff pastry and cut into circles to fit muffin tins.",
+        "In a saucepan, heat milk and sugar until the sugar is dissolved. Add flour and whisk until smooth.",
+        "In a bowl, whisk together egg yolks, vanilla, lemon zest, and cinnamon. Gradually add the milk mixture, whisking constantly.",
+        "Pour the custard into the pastry-lined muffin tins.",
+        "Bake for 15-20 minutes, or until the custard is set and the pastry is golden brown.",
+        "Serve warm, dusted with powdered sugar and cinnamon."
+      ]
+    },
+    "appetizer": {
+      "name": "Caldo Verde",
+      "ingredients": ["kale", "potatoes", "onion", "garlic", "chorizo", "olive oil", "salt", "pepper"],
+      "instructions": [
+        "In a large pot, sauté chopped onions and minced garlic in olive oil until soft.",
+        "Add diced potatoes and water. Bring to a boil, then reduce heat and simmer until potatoes are tender.",
+        "Remove from heat and puree the soup until smooth.",
+        "Return to the pot and add finely shredded kale and sliced chorizo. Simmer until the kale is tender.",
+        "Season with salt and pepper to taste.",
+        "Serve hot."
+      ]
+    }
+  },
+  {
+    "country": "Czech Republic",
+    "main_course": {
+      "name": "Svíčková (Marinated Beef with Cream Sauce)",
+      "ingredients": ["beef sirloin", "carrots", "parsnips", "celery root", "onion", "vinegar", "bay leaves", "allspice", "peppercorns", "cream", "flour", "butter", "sugar", "lemon juice"],
+      "instructions": [
+        "Marinate beef sirloin with chopped carrots, parsnips, celery root, onion, vinegar, bay leaves, allspice, and peppercorns for several hours.",
+        "Remove beef from marinade and brown in a large pot with butter.",
+        "Add vegetables from the marinade and cook until softened.",
+        "Add water to cover the beef and simmer until meat is tender.",
+        "Remove beef and puree vegetables with a hand blender.",
+        "Add flour and cream to the vegetable puree to make a sauce. Cook until thickened.",
+        "Season with sugar, lemon juice, salt, and pepper.",
+        "Slice beef and serve with the cream sauce and dumplings."
+      ]
+    },
+    "dessert": {
+      "name": "Trdelník (Chimney Cake)",
+      "ingredients": ["flour", "sugar", "yeast", "milk", "butter", "eggs", "cinnamon", "sugar"],
+      "instructions": [
+        "In a bowl, mix warm milk, yeast, and a pinch of sugar. Let sit until frothy.",
+        "In a large bowl, mix flour, sugar, and salt. Add yeast mixture, melted butter, and eggs. Mix to form a dough.",
+        "Knead the dough until smooth and elastic. Let it rise for 1 hour.",
+        "Roll out the dough and cut into strips. Wrap the strips around a wooden rolling pin.",
+        "Brush with melted butter and sprinkle with a mixture of cinnamon and sugar.",
+        "Bake at 350°F (175°C) for 15-20 minutes, or until golden brown.",
+        "Slide off the rolling pin and serve warm."
+      ]
+    },
+    "appetizer": {
+      "name": "Obložené Chlebíčky (Open-Faced Sandwiches)",
+      "ingredients": ["baguette", "butter", "ham", "cheese", "hard-boiled eggs", "pickles", "tomatoes", "parsley"],
+      "instructions": [
+        "Slice baguette into rounds and spread with butter.",
+        "Top with slices of ham, cheese, hard-boiled eggs, pickles, and tomatoes.",
+        "Garnish with parsley.",
+        "Serve chilled."
+      ]
+    }
+  },
+  {
+    "country": "Romania",
+    "main_course": {
+      "name": "Sarmale",
+      "ingredients": ["cabbage leaves", "ground pork", "rice", "onion", "carrot", "dill", "thyme", "tomato paste", "bay leaves", "salt", "pepper"],
+      "instructions": [
+        "In a large pot, bring water to a boil. Add cabbage leaves and cook until softened. Drain and set aside.",
+        "In a bowl, mix ground pork, cooked rice, finely chopped onion, grated carrot, chopped dill, thyme, salt, and pepper.",
+        "Place a spoonful of the meat mixture on each cabbage leaf and roll tightly, tucking in the sides.",
+        "In a large pot, layer cabbage rolls, adding bay leaves and tomato paste between layers.",
+        "Add enough water to cover the rolls. Bring to a boil, then reduce heat and simmer for 2-3 hours.",
+        "Serve hot with sour cream."
+      ]
+    },
+    "dessert": {
+      "name": "Cozonac",
+      "ingredients": ["flour", "sugar", "milk", "butter", "eggs", "yeast", "vanilla extract", "lemon zest", "walnuts", "cocoa powder"],
+      "instructions": [
+        "In a small bowl, combine warm milk, yeast, and a pinch of sugar. Let sit until frothy.",
+        "In a large bowl, mix flour, sugar, and lemon zest. Add yeast mixture, melted butter, beaten eggs, and vanilla extract. Mix to form a dough.",
+        "Knead the dough until smooth and elastic. Let it rise for 1-2 hours.",
+        "Roll out the dough and spread with a mixture of ground walnuts, sugar, and cocoa powder.",
+        "Roll the dough into a log and place in a greased loaf pan. Let rise for another 30 minutes.",
+        "Preheat oven to 350°F (175°C). Bake for 30-40 minutes, or until golden brown.",
+        "Let cool before slicing and serving."
+      ]
+    },
+    "appetizer": {
+      "name": "Zacusca",
+      "ingredients": ["eggplants", "red bell peppers", "onions", "tomatoes", "garlic", "olive oil", "salt", "pepper"],
+      "instructions": [
+        "Roast eggplants and red bell peppers until charred. Peel and chop finely.",
+        "In a large pot, sauté chopped onions and minced garlic in olive oil until soft.",
+        "Add chopped tomatoes and cook until most of the liquid has evaporated.",
+        "Stir in chopped eggplants and bell peppers. Season with salt and pepper.",
+        "Simmer for 1-2 hours, stirring occasionally, until thickened.",
+        "Serve cold as a spread with bread."
+      ]
+    }
+  },
+  {
+    "country": "United Kingdom",
+    "main_course": {
+      "name": "Fish and Chips",
+      "ingredients": ["cod fillets", "potatoes", "flour", "baking powder", "beer", "salt", "pepper", "oil"],
+      "instructions": [
+        "Peel and cut potatoes into thick fries. Soak in cold water for 30 minutes, then drain and pat dry.",
+        "Heat oil in a deep fryer to 350°F (175°C).",
+        "Fry the potatoes in batches until golden and crispy. Drain on paper towels and keep warm.",
+        "In a bowl, mix flour, baking powder, salt, and pepper. Gradually add beer, whisking until smooth.",
+        "Dip cod fillets in the batter, letting the excess drip off.",
+        "Fry the fish in hot oil until golden brown and cooked through. Drain on paper towels.",
+        "Serve hot with fries, tartar sauce, and malt vinegar."
+      ]
+    },
+    "dessert": {
+      "name": "Sticky Toffee Pudding",
+      "ingredients": ["dates", "boiling water", "baking soda", "butter", "sugar", "eggs", "flour", "baking powder", "vanilla extract", "cream", "brown sugar"],
+      "instructions": [
+        "Preheat oven to 350°F (175°C).",
+        "Chop dates and soak in boiling water with baking soda. Let cool.",
+        "In a bowl, cream together butter and sugar until light and fluffy.",
+        "Add eggs one at a time, beating well after each addition.",
+        "Fold in flour, baking powder, and vanilla extract.",
+        "Stir in the date mixture.",
+        "Pour batter into a greased baking dish and bake for 30-35 minutes, or until a toothpick inserted into the center comes out clean.",
+        "For the toffee sauce, combine cream and brown sugar in a saucepan and bring to a boil. Simmer until thickened.",
+        "Pour the sauce over the pudding and serve warm."
+      ]
+    },
+    "appetizer": {
+      "name": "Scotch Eggs",
+      "ingredients": ["eggs", "sausage meat", "breadcrumbs", "flour", "oil"],
+      "instructions": [
+        "Boil eggs for 6 minutes, then transfer to ice water to cool. Peel carefully.",
+        "Wrap each egg in a layer of sausage meat, ensuring it is fully covered.",
+        "Dredge the sausage-wrapped eggs in flour, then dip in beaten eggs, and coat with breadcrumbs.",
+        "Heat oil in a deep fryer to 350°F (175°C).",
+        "Fry the eggs until golden brown and crispy.",
+        "Drain on paper towels and serve hot."
+      ]
+    }
+  },
+  {
+    "country": "Russia",
+    "main_course": {
+      "name": "Beef Stroganoff",
+      "ingredients": ["beef", "onions", "mushrooms", "sour cream", "mustard", "butter", "flour", "beef broth", "salt", "pepper"],
+      "instructions": [
+        "Cut beef into thin strips. Slice onions and mushrooms.",
+        "In a large pan, melt butter and sauté onions and mushrooms until soft.",
+        "Add beef strips and cook until browned.",
+        "Sprinkle flour over the beef and stir well.",
+        "Gradually add beef broth, stirring constantly until the sauce thickens.",
+        "Stir in sour cream and mustard. Season with salt and pepper.",
+        "Serve hot over egg noodles or rice."
+      ]
+    },
+    "dessert": {
+      "name": "Blini",
+      "ingredients": ["flour", "milk", "eggs", "sugar", "butter", "yeast", "salt"],
+      "instructions": [
+        "In a small bowl, combine warm milk, yeast, and a pinch of sugar. Let sit until frothy.",
+        "In a large bowl, mix flour, remaining sugar, and salt. Add yeast mixture, beaten eggs, and melted butter. Mix to form a batter.",
+        "Let the batter rise for 1 hour.",
+        "Heat a lightly greased skillet over medium heat. Pour a small amount of batter into the skillet and spread it out thinly.",
+        "Cook until bubbles form on the surface, then flip and cook until golden brown on both sides.",
+        "Serve warm with sour cream, caviar, or jam."
+      ]
+    },
+    "appetizer": {
+      "name": "Olivier Salad",
+      "ingredients": ["potatoes", "carrots", "peas", "pickles", "eggs", "ham", "mayonnaise", "salt", "pepper"],
+      "instructions": [
+        "Boil potatoes and carrots until tender. Let cool, then dice.",
+        "Boil eggs until hard-boiled, then dice.",
+        "Dice ham and pickles.",
+        "In a large bowl, combine diced potatoes, carrots, eggs, ham, pickles, and peas.",
+        "Add mayonnaise and mix well.",
+        "Season with salt and pepper to taste.",
+        "Chill before serving."
+      ]
+    }
+  },
+  {
+    "country": "San Marino",
+    "main_course": {
+      "name": "Nidi di Rondine (Swallow's Nests)",
+      "ingredients": ["pasta sheets", "ham", "mozzarella", "béchamel sauce", "tomato sauce", "parmesan cheese"],
+      "instructions": [
+        "Preheat oven to 375°F (190°C).",
+        "Cook pasta sheets according to package instructions and drain.",
+        "Lay out pasta sheets and top with slices of ham and mozzarella.",
+        "Roll up the pasta sheets and cut into rounds.",
+        "Place the rounds in a baking dish and cover with béchamel sauce and tomato sauce.",
+        "Sprinkle with grated parmesan cheese.",
+        "Bake for 25-30 minutes, or until golden brown and bubbly.",
+        "Serve hot."
+      ]
+    },
+    "dessert": {
+      "name": "Torta Tre Monti",
+      "ingredients": ["wafers", "chocolate", "hazelnuts", "butter", "sugar"],
+      "instructions": [
+        "Melt chocolate and butter together in a double boiler.",
+        "Stir in ground hazelnuts and sugar until well combined.",
+        "Spread the mixture over wafers and stack them to form a cake.",
+        "Chill until set.",
+        "Slice and serve."
+      ]
+    },
+    "appetizer": {
+      "name": "Piada",
+      "ingredients": ["flour", "water", "olive oil", "salt"],
+      "instructions": [
+        "In a bowl, mix flour, water, olive oil, and salt to form a dough.",
+        "Divide the dough into small balls and roll out into thin circles.",
+        "Cook the dough circles on a hot griddle until lightly browned on both sides.",
+        "Serve warm with various toppings like cheese, ham, or vegetables."
+      ]
+    }
+  },
+  {
+    "country": "Serbia",
+    "main_course": {
+      "name": "Ćevapi",
+      "ingredients": ["ground beef", "ground lamb", "onion", "garlic", "salt", "pepper", "paprika"],
+      "instructions": [
+        "In a bowl, mix ground beef, ground lamb, finely chopped onion, minced garlic, salt, pepper, and paprika.",
+        "Form the mixture into small sausages.",
+        "Grill or fry the sausages until cooked through.",
+        "Serve hot with flatbread, onions, and ajvar."
+      ]
+    },
+    "dessert": {
+      "name": "Tulumbe",
+      "ingredients": ["flour", "water", "butter", "eggs", "sugar", "lemon juice", "oil"],
+      "instructions": [
+        "In a saucepan, bring water and butter to a boil. Add flour all at once and stir until the mixture forms a ball. Remove from heat.",
+        "Beat in eggs, one at a time, until smooth.",
+        "Heat oil in a deep fryer to 350°F (175°C).",
+        "Drop spoonfuls of dough into the hot oil and fry until golden brown.",
+        "In a saucepan, combine sugar, water, and lemon juice. Bring to a boil and simmer until syrupy.",
+        "Dip the fried tulumbe in the syrup and let cool before serving."
+      ]
+    },
+    "appetizer": {
+      "name": "Ajvar",
+      "ingredients": ["red bell peppers", "eggplant", "garlic", "olive oil", "vinegar", "salt"],
+      "instructions": [
+        "Roast red bell peppers and eggplant until charred. Peel and seed them.",
+        "In a food processor, blend peppers, eggplant, garlic, olive oil, vinegar, and salt until smooth.",
+        "Serve as a spread with bread or crackers."
+      ]
+    }
+  },
+  {
+    "country": "Slovakia",
+    "main_course": {
+      "name": "Bryndzové Halušky",
+      "ingredients": ["potatoes", "flour", "egg", "salt", "bryndza cheese", "bacon", "sour cream"],
+      "instructions": [
+        "Peel and grate potatoes. Squeeze out excess moisture.",
+        "In a bowl, mix grated potatoes, flour, egg, and salt to form a dough.",
+        "Bring a large pot of salted water to a boil. Using a spaetzle maker, drop small pieces of dough into the boiling water.",
+        "Cook until they float to the surface. Remove with a slotted spoon.",
+        "In a pan, cook chopped bacon until crispy. Remove and set aside.",
+        "Mix the dumplings with bryndza cheese and a bit of sour cream.",
+        "Top with crispy bacon before serving.",
+        "Serve hot."
+      ]
+    },
+    "dessert": {
+      "name": "Medovníky (Honey Cookies)",
+      "ingredients": ["flour", "honey", "sugar", "butter", "eggs", "baking soda", "cinnamon", "cloves"],
+      "instructions": [
+        "In a bowl, mix flour, sugar, baking soda, cinnamon, and ground cloves.",
+        "In another bowl, beat butter, honey, and eggs until smooth.",
+        "Gradually add dry ingredients to the wet mixture and mix until a dough forms.",
+        "Roll out the dough and cut into desired shapes.",
+        "Place cookies on a baking sheet and bake at 350°F (175°C) for 10-12 minutes, or until golden brown.",
+        "Let cool before serving."
+      ]
+    },
+    "appetizer": {
+      "name": "Kapustnica (Cabbage Soup)",
+      "ingredients": ["sauerkraut", "smoked sausage", "pork", "onion", "garlic", "paprika", "bay leaves", "peppercorns", "potatoes"],
+      "instructions": [
+        "In a large pot, sauté chopped onion and minced garlic until soft.",
+        "Add chopped smoked sausage and pork, and cook until browned.",
+        "Add sauerkraut, diced potatoes, bay leaves, peppercorns, and paprika.",
+        "Cover with water and bring to a boil. Reduce heat and simmer for 1-2 hours.",
+        "Season with salt and pepper to taste.",
+        "Serve hot."
+      ]
+    }
+  },
+  {
+    "country": "Slovenia",
+    "main_course": {
+      "name": "Kranjska Klobasa",
+      "ingredients": ["pork", "bacon", "garlic", "salt", "pepper", "marjoram", "sausage casings"],
+      "instructions": [
+        "In a bowl, mix ground pork, chopped bacon, minced garlic, salt, pepper, and marjoram.",
+        "Stuff the mixture into sausage casings and twist into links.",
+        "Poach the sausages in simmering water until cooked through.",
+        "Grill or pan-fry the sausages until browned.",
+        "Serve hot with mustard and sauerkraut."
+      ]
+    },
+    "dessert": {
+      "name": "Potica",
+      "ingredients": ["flour", "sugar", "yeast", "milk", "butter", "eggs", "walnuts", "honey", "cinnamon"],
+      "instructions": [
+        "In a small bowl, combine warm milk, yeast, and a pinch of sugar. Let sit until frothy.",
+        "In a large bowl, mix flour, sugar, and a pinch of salt. Add yeast mixture, melted butter, and beaten eggs. Mix to form a dough.",
+        "Knead the dough until smooth and elastic. Let it rise for 1-2 hours.",
+        "Roll out the dough and spread with a mixture of ground walnuts, honey, sugar, and cinnamon.",
+        "Roll the dough into a log and place in a greased loaf pan. Let rise for another 30 minutes.",
+        "Preheat oven to 350°F (175°C). Bake for 30-40 minutes, or until golden brown.",
+        "Let cool before slicing and serving."
+      ]
+    },
+    "appetizer": {
+      "name": "Jota",
+      "ingredients": ["sauerkraut", "potatoes", "beans", "bacon", "onion", "garlic", "bay leaves", "salt", "pepper"],
+      "instructions": [
+        "In a pot, cook chopped bacon until crispy. Remove and set aside.",
+        "In the same pot, sauté chopped onions and minced garlic until soft.",
+        "Add sauerkraut, diced potatoes, and beans. Cover with water and bring to a boil.",
+        "Add bay leaves, salt, and pepper. Reduce heat and simmer until vegetables are tender.",
+        "Return bacon to the pot and cook for another 10 minutes.",
+        "Serve hot."
+      ]
+    }
+  },
+  {
+    "country": "Sweden",
+    "main_course": {
+      "name": "Swedish Meatballs (Köttbullar)",
+      "ingredients": ["ground beef", "ground pork", "onion", "breadcrumbs", "milk", "egg", "butter", "flour", "beef broth", "heavy cream", "salt", "pepper", "allspice"],
+      "instructions": [
+        "In a bowl, mix breadcrumbs with milk and let soak for a few minutes.",
+        "Add ground beef, ground pork, finely chopped onion, egg, salt, pepper, and allspice to the breadcrumb mixture. Mix until well combined.",
+        "Form the mixture into small meatballs.",
+        "In a large pan, melt butter over medium heat. Add meatballs and cook until browned on all sides. Remove and set aside.",
+        "In the same pan, add flour and cook for a minute. Gradually add beef broth, stirring constantly until smooth.",
+        "Add heavy cream and return meatballs to the pan. Simmer until the sauce thickens and the meatballs are cooked through.",
+        "Serve with mashed potatoes and lingonberry sauce."
+      ]
+    },
+    "dessert": {
+      "name": "Princess Cake (Prinsesstårta)",
+      "ingredients": ["sponge cake", "raspberry jam", "vanilla custard", "whipped cream", "marzipan", "green food coloring", "powdered sugar"],
+      "instructions": [
+        "Bake a sponge cake and let it cool. Slice it into three layers.",
+        "Spread raspberry jam on the bottom layer, followed by a layer of vanilla custard.",
+        "Place the second layer of cake on top and cover with whipped cream.",
+        "Add the third layer of cake and cover the entire cake with a thick layer of whipped cream, shaping it into a dome.",
+        "Color the marzipan with green food coloring and roll it out into a thin sheet. Drape it over the cake, smoothing out any wrinkles.",
+        "Trim the excess marzipan and dust the cake with powdered sugar.",
+        "Decorate with marzipan roses if desired."
+      ]
+    },
+    "appetizer": {
+      "name": "Gravlax",
+      "ingredients": ["salmon", "salt", "sugar", "dill", "white pepper", "mustard sauce"],
+      "instructions": [
+        "In a bowl, mix salt, sugar, and ground white pepper.",
+        "Rub the mixture all over the salmon fillet.",
+        "Place a generous amount of chopped fresh dill on top of the salmon.",
+        "Wrap the salmon tightly in plastic wrap and place in a dish.",
+        "Refrigerate for 48-72 hours, turning the salmon every 12 hours.",
+        "Slice the salmon thinly and serve with mustard sauce."
+      ]
+    }
+  },
+  {
+    "country": "Switzerland",
+    "main_course": {
+      "name": "Zürcher Geschnetzeltes",
+      "ingredients": ["veal", "mushrooms", "onion", "butter", "white wine", "cream", "lemon juice", "salt", "pepper"],
+      "instructions": [
+        "Cut veal into thin strips. Slice mushrooms and chop onion.",
+        "In a large pan, melt butter over medium heat. Add veal and cook until browned. Remove and set aside.",
+        "In the same pan, sauté onions and mushrooms until soft.",
+        "Add white wine and cook until reduced by half.",
+        "Return veal to the pan and stir in cream. Cook until the sauce thickens.",
+        "Season with lemon juice, salt, and pepper.",
+        "Serve hot with rösti or noodles."
+      ]
+    },
+    "dessert": {
+      "name": "Swiss Chocolate Fondue",
+      "ingredients": ["dark chocolate", "cream", "kirsch", "strawberries", "bananas", "marshmallows"],
+      "instructions": [
+        "In a fondue pot, melt dark chocolate with cream over low heat.",
+        "Stir in kirsch until smooth.",
+        "Serve with strawberries, banana slices, and marshmallows for dipping."
+      ]
+    },
+    "appetizer": {
+      "name": "Raclette",
+      "ingredients": ["raclette cheese", "potatoes", "pickles", "onions", "mustard"],
+      "instructions": [
+        "Boil potatoes until tender and keep warm.",
+        "Melt raclette cheese in a raclette grill or under a broiler until bubbly.",
+        "Serve melted cheese over boiled potatoes, with pickles, onions, and mustard on the side."
+      ]
+    }
+  },
+  {
+    "country": "Ukraine",
+    "main_course": {
+      "name": "Borscht",
+      "ingredients": ["beets", "cabbage", "potatoes", "carrots", "onion", "garlic", "beef broth", "tomato paste", "dill", "sour cream"],
+      "instructions": [
+        "Boil beets until tender, then peel and grate them.",
+        "In a large pot, sauté finely chopped onions, minced garlic, and diced carrots until soft.",
+        "Add beef broth and diced potatoes. Bring to a boil, then reduce heat and simmer until potatoes are tender.",
+        "Add grated beets and shredded cabbage. Simmer until all vegetables are tender.",
+        "Stir in tomato paste and chopped dill.",
+        "Serve hot with a dollop of sour cream."
+      ]
+    },
+    "dessert": {
+      "name": "Syrniki",
+      "ingredients": ["cottage cheese", "egg", "flour", "sugar", "vanilla extract", "oil"],
+      "instructions": [
+        "In a bowl, mix cottage cheese, egg, flour, sugar, and vanilla extract until well combined.",
+        "Form the mixture into small patties.",
+        "Heat oil in a pan over medium heat. Fry the patties until golden brown on both sides.",
+        "Drain on paper towels and serve warm with honey or jam."
+      ]
+    },
+    "appetizer": {
+      "name": "Varenyky",
+      "ingredients": ["flour", "water", "egg", "potatoes", "onion", "cheese", "salt", "pepper"],
+      "instructions": [
+        "In a bowl, mix flour, water, and egg to form a dough. Let it rest for 30 minutes.",
+        "Boil potatoes until tender and mash with cheese, sautéed onions, salt, and pepper.",
+        "Roll out the dough and cut into circles. Place a spoonful of filling in the center of each circle. Fold and seal the edges to form dumplings.",
+        "Bring a large pot of salted water to a boil. Cook varenyky in batches until they float to the surface.",
+        "Remove with a slotted spoon and serve hot, optionally frying them in butter for added flavor."
+      ]
+    }
+  },
+  {
+    "country": "Vatican City",
+    "main_course": {
+      "name": "Risotto alla Papalina",
+      "ingredients": ["rice", "prosciutto", "peas", "onion", "parmesan cheese", "egg yolks", "butter", "white wine", "salt", "pepper"],
+      "instructions": [
+        "In a large pan, melt butter and sauté finely chopped onion until soft.",
+        "Add rice and cook until slightly toasted.",
+        "Pour in white wine and cook until evaporated.",
+        "Gradually add hot broth, one ladle at a time, stirring constantly until the rice is cooked al dente.",
+        "Stir in prosciutto, peas, grated parmesan cheese, and egg yolks. Season with salt and pepper.",
+        "Serve hot."
+      ]
+    },
+    "dessert": {
+      "name": "Zuppa Inglese",
+      "ingredients": ["sponge cake", "custard", "chocolate", "alkermes liqueur"],
+      "instructions": [
+        "Cut sponge cake into slices and drizzle with alkermes liqueur.",
+        "Layer sponge cake with custard and melted chocolate in a serving dish.",
+        "Chill for at least 2 hours before serving."
+      ]
+    },
+    "appetizer": {
+      "name": "Bruschetta",
+      "ingredients": ["baguette", "tomatoes", "garlic", "basil", "olive oil", "balsamic vinegar", "salt", "pepper"],
+      "instructions": [
+        "Preheat the oven to 400°F (200°C). Slice the baguette and arrange the slices on a baking sheet.",
+        "Toast the bread slices in the oven until golden brown.",
+        "In a bowl, combine diced tomatoes, minced garlic, chopped basil, olive oil, balsamic vinegar, salt, and pepper.",
+        "Spoon the tomato mixture onto the toasted bread slices.",
+        "Serve immediately."
+      ]
+    }
+  }  
+  ]
+};
+
+function populateCountrySelect() {
+            const countrySelect = document.getElementById('country-select');
+            recipesJson.countries.forEach(country => {
+                const option = document.createElement('option');
+                option.value = country.country;
+                option.textContent = country.country;
+                countrySelect.appendChild(option);
+            });
+        }
+
+        function displayRecipes() {
+            const container = document.getElementById('recipes-container');
+            container.innerHTML = '';
+            const selectedCountry = document.getElementById('country-select').value;
+            const country = recipesJson.countries.find(c => c.country === selectedCountry);
+            if (country) {
+                const countryDiv = document.createElement('div');
+                countryDiv.classList.add('country');
+                
+                const countryName = document.createElement('h2');
+                countryName.textContent = country.country;
+                countryDiv.appendChild(countryName);
+                
+                // Main Course
+                const mainCourse = document.createElement('div');
+                mainCourse.classList.add('recipe');
+                const mainCourseTitle = document.createElement('h3');
+                mainCourseTitle.textContent = `Main Course: ${country.main_course.name}`;
+                mainCourse.appendChild(mainCourseTitle);
+
+                const mainCourseIngredients = document.createElement('p');
+                mainCourseIngredients.innerHTML = '<strong>Ingredients:</strong>';
+                const mainCourseIngredientsList = document.createElement('ul');
+                mainCourseIngredientsList.classList.add('ingredients');
+                country.main_course.ingredients.forEach(ingredient => {
+                    const li = document.createElement('li');
+                    li.textContent = ingredient;
+                    mainCourseIngredientsList.appendChild(li);
+                });
+                mainCourse.appendChild(mainCourseIngredients);
+                mainCourse.appendChild(mainCourseIngredientsList);
+
+                const mainCourseInstructions = document.createElement('p');
+                mainCourseInstructions.innerHTML = '<strong>Instructions:</strong>';
+                const mainCourseInstructionsList = document.createElement('ol');
+                mainCourseInstructionsList.classList.add('instructions');
+                country.main_course.instructions.forEach(instruction => {
+                    const li = document.createElement('li');
+                    li.textContent = instruction;
+                    mainCourseInstructionsList.appendChild(li);
+                });
+                mainCourse.appendChild(mainCourseInstructions);
+                mainCourse.appendChild(mainCourseInstructionsList);
+
+                countryDiv.appendChild(mainCourse);
+                
+                // Dessert
+                const dessert = document.createElement('div');
+                dessert.classList.add('recipe');
+                const dessertTitle = document.createElement('h3');
+                dessertTitle.textContent = `Dessert: ${country.dessert.name}`;
+                dessert.appendChild(dessertTitle);
+
+                const dessertIngredients = document.createElement('p');
+                dessertIngredients.innerHTML = '<strong>Ingredients:</strong>';
+                const dessertIngredientsList = document.createElement('ul');
+                dessertIngredientsList.classList.add('ingredients');
+                country.dessert.ingredients.forEach(ingredient => {
+                    const li = document.createElement('li');
+                    li.textContent = ingredient;
+                    dessertIngredientsList.appendChild(li);
+                });
+                dessert.appendChild(dessertIngredients);
+                dessert.appendChild(dessertIngredientsList);
+
+                const dessertInstructions = document.createElement('p');
+                dessertInstructions.innerHTML = '<strong>Instructions:</strong>';
+                const dessertInstructionsList = document.createElement('ol');
+                dessertInstructionsList.classList.add('instructions');
+                country.dessert.instructions.forEach(instruction => {
+                    const li = document.createElement('li');
+                    li.textContent = instruction;
+                    dessertInstructionsList.appendChild(li);
+                });
+                dessert.appendChild(dessertInstructions);
+                dessert.appendChild(dessertInstructionsList);
+
+                countryDiv.appendChild(dessert);
+                
+                // Appetizer
+                const appetizer = document.createElement('div');
+                appetizer.classList.add('recipe');
+                const appetizerTitle = document.createElement('h3');
+                appetizerTitle.textContent = `Appetizer: ${country.appetizer.name}`;
+                appetizer.appendChild(appetizerTitle);
+
+                const appetizerIngredients = document.createElement('p');
+                appetizerIngredients.innerHTML = '<strong>Ingredients:</strong>';
+                const appetizerIngredientsList = document.createElement('ul');
+                appetizerIngredientsList.classList.add('ingredients');
+                country.appetizer.ingredients.forEach(ingredient => {
+                    const li = document.createElement('li');
+                    li.textContent = ingredient;
+                    appetizerIngredientsList.appendChild(li);
+                });
+                appetizer.appendChild(appetizerIngredients);
+                appetizer.appendChild(appetizerIngredientsList);
+
+                const appetizerInstructions = document.createElement('p');
+                appetizerInstructions.innerHTML = '<strong>Instructions:</strong>';
+                const appetizerInstructionsList = document.createElement('ol');
+                appetizerInstructionsList.classList.add('instructions');
+                country.appetizer.instructions.forEach(instruction => {
+                    const li = document.createElement('li');
+                    li.textContent = instruction;
+                    appetizerInstructionsList.appendChild(li);
+                });
+                appetizer.appendChild(appetizerInstructions);
+                appetizer.appendChild(appetizerInstructionsList);
+
+                countryDiv.appendChild(appetizer);
+                
+                container.appendChild(countryDiv);
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            populateCountrySelect();
+            document.getElementById('country-select').addEventListener('change', displayRecipes);
+        });
+    </script>
+</body>
+</html>
